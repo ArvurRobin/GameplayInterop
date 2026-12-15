@@ -1,3 +1,3 @@
 # InteropGameplay
-UNREAL ENGINE 5 PLUGIN
-Independent Creations. Connected Gameplay.  A modular interoperability framework that enables independently developed Unreal Engine Blueprints, objects, and components to communicate, collaborate, and create complex gameplay interactions.
+Independent Creations. Connected Gameplay.
+A modular interoperability framework for Unreal Engine 5 that enables independently developed Blueprints, objects, and components to communicate, collaborate, and create complex gameplay interactions.
