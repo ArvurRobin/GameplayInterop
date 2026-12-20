@@ -6,7 +6,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
-#include "../GameplayInteropStructs.h"
+#include "../GameplayInteropGeneralStructs.h"
 #include "GameplayInteropFunctionLibrary.generated.h"
 
 class AActor;
@@ -45,35 +45,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Commands")
 	static bool IsCommandNameKnownAsCommonCommand(const FName CommandName, EGameplayInteropCommonActions& Command);
 
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool GetNameFromCommonDataFloat(const EGameplayInteropCommonActionsFloat Data, FName& Name);
+	#pragma endregion
 
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool IsDataNameKnownAsCommonDataFloat(const FName DataName, EGameplayInteropCommonActionsFloat& Data);
+	#pragma region Send Action
 
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool GetNameFromCommonDataString(const EGameplayInteropCommonActionsString Data, FName& Name);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Actions|Send")
+	static bool SendAction(AActor* Target, UGameplayInteropComponent* Origin, FName Name, FPropertiesCollection Payload, bool Reliable, FString& Message);
 
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool IsDataNameKnownAsCommonDataString(const FName DataName, EGameplayInteropCommonActionsString& Data);
-
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool GetNameFromCommonDataVector(const EGameplayInteropCommonDataVector Data, FName& Name);
-
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool IsDataNameKnownAsCommonDataVector(const FName DataName, EGameplayInteropCommonDataVector& Data);
-
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool GetNameFromCommonDataTransform(const EGameplayInteropCommonDataTransform Data, FName& Name);
-
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool IsDataNameKnownAsCommonDataTransform(const FName DataName, EGameplayInteropCommonDataTransform& Data);
-
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool GetNameFromCommonDataActorObjectReference(const EGameplayInteropCommonDataActorObjectReference Data, FName& Name);
-
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Data")
-	static bool IsDataNameKnownAsCommonDataActorObjectReference(const FName DataName, EGameplayInteropCommonDataActorObjectReference& Data);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Actions|Send")
+	static bool SendCommonAction(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Action, FPropertiesCollection Payload, bool Reliable, FString& Message);
 
 	#pragma endregion
 
@@ -207,6 +187,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
 	static bool SendCommonCommand(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Command, bool Reliable, FString& Message);
 
+	/*
 	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
 	static bool SendCommonFloat(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsFloat Data, double Value, bool Reliable, FString& Message);
 
@@ -221,6 +202,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
 	static bool SendCommonActorObjectReference(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataActorObjectReference Data, AActor* Value, bool Reliable, FString& Message);
+	*/
 
 	#pragma endregion
+
+	static 
 };

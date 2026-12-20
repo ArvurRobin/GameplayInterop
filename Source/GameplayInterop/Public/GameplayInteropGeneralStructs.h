@@ -6,8 +6,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 
 #include "CoreMinimal.h"
 #include "GameplayInteropEnums.h"
-#include "NiagaraSystem.h"
-#include "GameplayInteropStructs.generated.h"
+#include "GameplayInteropGeneralStructs.generated.h"
 
 USTRUCT(BlueprintType, Category = "GameplayInterop|Units", meta = (DisplayName = "Unit of Measurement Info"))
 struct FUnitOfMeasurementInfo

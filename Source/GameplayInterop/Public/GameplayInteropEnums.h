@@ -222,231 +222,73 @@ enum EGameplayInteropBooleanType
 	PositiveNegative	UMETA(DisplayName = "Positive / Negative"),
 };
 
-UENUM(BlueprintType, DisplayName = "Common Actions", Category = "GameplayInterop|Common", meta = (Tooltip = "Frequently used Actions Actors send to other Actors."))
+UENUM(BlueprintType, DisplayName = "Common Actions", Category = "GameplayInterop|Common", meta = (ToolTip = "Frequently used Actions Actors send to other Actors."))
 enum class EGameplayInteropCommonActions : uint8
 {
-	// Interaction
+	PrimaryInteraction				UMETA(DisplayName = "Primary Interaction", ToolTip = "e.g. Interact with Actor, Start Shooting a Gun.\nNo Payload"),
+	StopPrimaryInteraction			UMETA(DisplayName = "Stop Primary Interaction", ToolTip = "e.g. Cancel Interaction with Actor, Stop Shooting a Gun.\nNo Payload"),
+	SecondaryInteraction			UMETA(DisplayName = "Secondary Interaction", ToolTip = "e.g. Second Type of Interaction with Actor, Start Aim Ironsight.\nNo Payload"),
+	StopSecondaryInteraction		UMETA(DisplayName = "Stop Secondary Interaction", ToolTip = "e.g. Cancel Second Type of Interaction with Actor, Stop Aim Ironsight.\nNo Payload"),
+	SpecialInteraction				UMETA(DisplayName = "Special Interaction", ToolTip = "e.g. Start Weapon/Tool/Actor extra Interaction.\nNo Payload"),
+	StopSpecialInteraction			UMETA(DisplayName = "Stop Special Interaction", ToolTip = "e.g. Stop Weapon/Tool/Actor extra Interaction.\nNo Payload"),
+	Reload							UMETA(DisplayName = "Reload", ToolTip = "e.g. Start Reloading Weapon/Actor.\nNo Payload"),
+	CancelReload					UMETA(DisplayName = "Cancel Reload", ToolTip = "e.g. Cancel Reloading Weapon/Actor.\nNo Payload"),
+	Charge							UMETA(DisplayName = "Charge", ToolTip = "e.g. Start Charging a Weapon/Actor.\nNo Payload"),
+	StopCharging					UMETA(DisplayName = "Stop Charging", ToolTip = "e.g. Stop Charging a Weapon/Actor.\nNo Payload"),
 
-	/** e.g. Interact with Actor, Start Shooting a Gun */
-	PrimaryInteraction				UMETA(DisplayName = "Primary Interaction"),
+	Pickup							UMETA(DisplayName = "Pickup", ToolTip = "e.g. Pickup Actor in World (likely to go to some kind of Inventory).\nNo Payload"),
+	Grab							UMETA(DisplayName = "Grab", ToolTip = "e.g. Grab Actor in World by putting some kind of physics constraint to it.\nNo Payload"),
+	LetGo							UMETA(DisplayName = "Let Go", ToolTip = "e.g. Let go of grabbed Actor, so some kind of ending a physics constraint.\nNo Payload"),
+	Attach							UMETA(DisplayName = "Attach", ToolTip = "e.g. Attach Actor to Player (Similar to Grab, but not physically).\nNo Payload"),
+	Detach							UMETA(DisplayName = "Detach", ToolTip = "e.g. Detach Actor from Player (Similar to Let Go, but not physically).\nNo Payload"),
+	Consume							UMETA(DisplayName = "Consume", ToolTip = "e.g. Consume Actor (like a Health Potion, Ammo, etc.).\nNo Payload"),
+	Equip							UMETA(DisplayName = "Equip", ToolTip = "e.g. Equip to Character (like wielding a Weapon or putting on armor).\nNo Payload"),
+	Store							UMETA(DisplayName = "Store", ToolTip = "e.g. Unequip from Character or store something (likely to go to some kind of Inventory or holstering a weapon).\nNo Payload"),
 
-	/** e.g. Cancel Interaction with Actor, Stop Shooting a Gun */
-	StopPrimaryInteraction			UMETA(DisplayName = "Stop Primary Interaction"),
+	Up								UMETA(DisplayName = "Up", ToolTip = "e.g. Move Character / Actor Up.\nNo Payload"),
+	Down							UMETA(DisplayName = "Down", ToolTip = "e.g. Move Character / Actor Down.\nNo Payload"),
+	Left							UMETA(DisplayName = "Left", ToolTip = "e.g. Move Character / Actor Left.\nNo Payload"),
+	Right							UMETA(DisplayName = "Right", ToolTip = "e.g. Move Character / Actor Right.\nNo Payload"),
+	RotateClockwise					UMETA(DisplayName = "Rotate Clockwise", ToolTip = "e.g. Rotate Character / Actor Clockwise.\nNo Payload"),
+	RotateCounterclockwise			UMETA(DisplayName = "Rotate Counterclockwise", ToolTip = "e.g. Rotate Character / Actor Counterclockwise.\nNo Payload"),
+	Mount							UMETA(DisplayName = "Mount", ToolTip = "e.g. Start controlling a Vehicle / Mount.\nNo Payload"),
+	Dismount						UMETA(DisplayName = "Dismount", ToolTip = "e.g. Stop controlling a Vehicle / Mount.\nNo Payload"),
+	Enter							UMETA(DisplayName = "Enter", ToolTip = "e.g. Enter a Building / Structure.\nNo Payload"),
+	Exit							UMETA(DisplayName = "Exit", ToolTip = "e.g. Leave a Building / Structure.\nNo Payload"),
+	StopFollow						UMETA(DisplayName = "Stop Follow", ToolTip = "e.g. Make Target stop following an Actor.\nNo Payload"),
 
-	/** e.g. Second Type of Interaction with Actor, Start Aim Ironsight */
-	SecondaryInteraction			UMETA(DisplayName = "Secondary Interaction"),
+	Enable							UMETA(DisplayName = "Enable", ToolTip = "e.g. Turn an Actor on (Turning on device).\nNo Payload"),
+	Disable							UMETA(DisplayName = "Disable", ToolTip = "e.g. Turn an Actor off (Turning off device).\nNo Payload"),
+	Toggle							UMETA(DisplayName = "Toggle", ToolTip = "e.g. Turn an enabled Actor off OR a disabled Object on.\nNo Payload"),
+	Activate						UMETA(DisplayName = "Activate", ToolTip = "e.g. Activate an Actor.\nNo Payload"),
+	Deactivate						UMETA(DisplayName = "Deactivate", ToolTip = "e.g. Deactivate an Actor.\nNo Payload"),
+	ToggleActive					UMETA(DisplayName = "Toggle Active", ToolTip = "e.g. Deactive an active Actor OR Activate an inactive Actor.\nNo Payload"),
+	Start							UMETA(DisplayName = "Start", ToolTip = "e.g. Generic Start Command for an Actor.\nNo Payload"),
+	Stop							UMETA(DisplayName = "Stop", ToolTip = "e.g. Generic Stop Command for an Actor.\nNo Payload"),
+	Pause							UMETA(DisplayName = "Pause", ToolTip = "e.g. Generic Pause Command for an Actor.\nNo Payload"),
+	Resume							UMETA(DisplayName = "Resume", ToolTip = "e.g. Generic Resume Command for an Actor.\nNo Payload"),
+	Reset							UMETA(DisplayName = "Reset", ToolTip = "e.g. Reset an Actor to some kind of original/previous state.\nNo Payload"),
+	Destroy							UMETA(DisplayName = "Destroy", ToolTip = "e.g. Tell Actor to Destroy itself (like despawning).\nNo Payload"),
+	Kill							UMETA(DisplayName = "Kill", ToolTip = "e.g. Tell Actor to be killed (like taking massive Damage).\nNo Payload"),
+	Revive							UMETA(DisplayName = "Revive", ToolTip = "e.g. Tell Actor to start living again after being killed (like receiving powerful revive magic).\nNo Payload"),
+	Open							UMETA(DisplayName = "Open", ToolTip = "e.g. Open an Actor (Door, Chest, etc.).\nNo Payload"),
+	Close							UMETA(DisplayName = "Close", ToolTip = "e.g. Close an Actor (Door, Chest, etc.).\nNo Payload"),
+	Lock							UMETA(DisplayName = "Lock", ToolTip = "e.g. Lock an Actor (Door, Chest, etc.).\nNo Payload"),
+	Unlock							UMETA(DisplayName = "Unlock", ToolTip = "e.g. Unlock an Actor (Door, Chest, etc.).\nNo Payload"),
 
-	/** e.g. Cancel Second Type of Interaction with Actor, Stop Aim Ironsight */
-	StopSecondaryInteraction		UMETA(DisplayName = "Stop Secondary Interaction"),
+	Damage							UMETA(DisplayName = "Damage", ToolTip = "e.g. Deal Damage to NPC/Player/Object.\nPayload:\nAmount (Float)"),
+	Heal							UMETA(DisplayName = "Heal", ToolTip = "e.g. Heal NPC/Player/Object (negative damage).\nPayload:\nAmount (Float)"),
+	Repair							UMETA(DisplayName = "Repair", ToolTip = "e.g. Repair durability of an Object.\nPayload:\nAmount (Float)"),
+	SetHoldingStyle					UMETA(DisplayName = "Set Holding Style", ToolTip = "e.g. Sets how an Actor is holding something (likely how a Character is holding an Item/Weapon/Actor).\nPayload:\nHolding Style (String)"),
+	SetTargetLocation				UMETA(DisplayName = "Set Target Location", ToolTip = "e.g. Aim at a target Point.\nPayload:\nLocation (Vector)"),
+	SetOriginLocation				UMETA(DisplayName = "Set Origin Location", ToolTip = "e.g. Set where something starts.\nPayload:\nLocation (Vector)"),
+	DropAt							UMETA(DisplayName = "Drop At", ToolTip = "e.g. Drop an Actor at a specific Location/Rotation in the World.\nPayload:\nLocation (Vector)\nRotation (Rotator)"),
 
-	/** e.g. Start Weapon/Tool/Actor extra Interaction */
-	SpecialInteraction				UMETA(DisplayName = "Special Interaction"),
+	PickedUpBy						UMETA(DisplayName = "Picked Up By", ToolTip = "e.g. This Actor is picked up by the referenced Actor.\nPayload:\nActor (Actor Object Reference)"),
+	TransferTo						UMETA(DisplayName = "Transfer To", ToolTip = "e.g. Transfer this Actor to target Actor (likely a Container).\nPayload:\nActor (Actor Object Reference)"),
 
-	/** e.g. Stop Weapon/Tool/Actor extra Interaction */
-	StopSpecialInteraction			UMETA(DisplayName = "Stop Special Interaction"),
+	StartFollow						UMETA(DisplayName = "Start Follow", ToolTip = "e.g. Make Target follow an Actor.\nPayload:\nActor (Actor Object Reference)"),
 
-	/** e.g. Start Reloading Weapon/Actor */
-	Reload							UMETA(DisplayName = "Reload"),
-
-	/** e.g. Cancel Reloading Weapon/Actor */
-	CancelReload					UMETA(DisplayName = "Cancel Reload"),
-
-	/** e.g. Start Charging a Weapon/Actor */
-	Charge							UMETA(DisplayName = "Charge"),
-
-	/** e.g. Stop Charging a Weapon/Actor */
-	StopCharging					UMETA(DisplayName = "Stop Charging"),
-
-	// Inventory / Ownership / Equipment
-
-	/** e.g. Pickup Actor in World (likely to go to some kind of Inventory) */
-	Pickup							UMETA(DisplayName = "Pickup"),
-
-	/** e.g. Grab Actor in World by putting some kind of physics constraint to it */
-	Grab							UMETA(DisplayName = "Grab"),
-
-	/** e.g. Let go of grabbed Actor, so some kind of ending a physics constraint */
-	LetGo							UMETA(DisplayName = "Let Go"),
-
-	/** e.g. Attach Actor to Player (Similar to Grab, but not physically) */
-	Attach							UMETA(DisplayName = "Attach"),
-
-	/** e.g. Detach Actor from Player (Similar to Let Go, but not physically) */
-	Detach							UMETA(DisplayName = "Detach"),
-	
-	/** e.g. Consume Actor (like a Health Potion, Ammo, etc.) */
-	Consume							UMETA(DisplayName = "Consume"),
-	
-	/** e.g. Equip to Character (like wielding a Weapon or putting on armor) */
-	Equip							UMETA(DisplayName = "Equip"),
-	
-	/** e.g. Unequip from Character or store something (likely to go to some kind of Inventory or holstering a weapon) */
-	Store							UMETA(DisplayName = "Store"),
-
-	// Movement / Navigation / Control
-
-	/** e.g. Move Character / Actor Up */
-	Up								UMETA(DisplayName = "Up"),
-
-	/** e.g. Move Character / Actor Down */
-	Down							UMETA(DisplayName = "Down"),
-
-	/** e.g. Move Character / Actor Left */
-	Left							UMETA(DisplayName = "Left"),
-
-	/** e.g. Move Character / Actor Right */
-	Right							UMETA(DisplayName = "Right"),
-
-	/** e.g. Rotate Character / Actor Clockwise */
-	RotateClockwise					UMETA(DisplayName = "Rotate Clockwise"),
-
-	/** e.g. Rotate Character / Actor Counterclockwise */
-	RotateCounterclockwise			UMETA(DisplayName = "Rotate Counterclockwise"),
-
-	/** e.g. Start controlling a Vehicle / Mount */
-	Mount							UMETA(DisplayName = "Mount"),
-
-	/** e.g. Stop controlling a Vehicle / Mount */
-	Dismount						UMETA(DisplayName = "Dismount"),
-
-	/** e.g. Enter a Building / Structure */
-	Enter							UMETA(DisplayName = "Enter"),
-
-	/** e.g. Leave a Building / Structure */
-	Exit							UMETA(DisplayName = "Exit"),
-
-	/** e.g. Make Target stop following an Actor */
-	StopFollow						UMETA(DisplayName = "Stop Follow"),
-
-	// Gameplay
-
-	/** e.g. Turn an Actor on (Turning on device) */
-	Enable							UMETA(DisplayName = "Enable"),
-
-	/** e.g. Turn an Actor off (Turning off device) */
-	Disable							UMETA(DisplayName = "Disable"),
-
-	/** e.g. Turn an enabled Actor off OR a disabled Object on */
-	Toggle							UMETA(DisplayName = "Toggle"),
-
-	/** e.g. Activate an Actor */
-	Activate						UMETA(DisplayName = "Activate"),
-
-	/** e.g. Deactivate an Actor */
-	Deactivate						UMETA(DisplayName = "Deactivate"),
-
-	/** e.g. Deactive an active Actor OR Activate an inactive Actor */
-	ToggleActive					UMETA(DisplayName = "Toggle Active"),
-	
-	/** e.g. Generic Start Command for an Actor */
-	Start							UMETA(DisplayName = "Start"),
-
-	/** e.g. Generic Stop Command for an Actor */
-	Stop							UMETA(DisplayName = "Stop"),
-	
-	/** e.g. Generic Pause Command for an Actor */
-	Pause							UMETA(DisplayName = "Pause"),
-
-	/** e.g. Generic Resume Command for an Actor */
-	Resume							UMETA(DisplayName = "Resume"),
-
-	/** e.g. Reset an Actor to some kind of original/previous state */
-	Reset							UMETA(DisplayName = "Reset"),
-
-	/** e.g. Tell Actor to Destroy itself (like despawning) */
-	Destroy							UMETA(DisplayName = "Destroy"),
-
-	/** e.g. Tell Actor to be killed (like taking massive Damage) */
-	Kill							UMETA(DisplayName = "Kill"),
-
-	/** e.g. Tell Actor to start living again after being killed (like receiving powerful revive magic) */
-	Revive							UMETA(DisplayName = "Revive"),
-	
-	/** e.g. Open an Actor (Door, Chest, etc.)) */
-	Open							UMETA(DisplayName = "Open"),
-
-	/** e.g. Close an Actor (Door, Chest, etc.) */
-	Close							UMETA(DisplayName = "Close"),
-	
-	/** e.g. Lock an Actor (Door, Chest, etc.) */
-	Lock							UMETA(DisplayName = "Lock"),
-
-	/** e.g. Unlock an Actor (Door, Chest, etc.) */
-	Unlock							UMETA(DisplayName = "Unlock"),
-
-	/** Used as hidden last entry of Enum for iteration purpose */
-	MAX UMETA(Hidden)
-};
-
-UENUM(BlueprintType, DisplayName = "Common Actions (Float)", Category = "GameplayInterop|Common", meta = (Tooltip = "Frequently used Actions with a Float-Input Actors send to other Actors."))
-enum class EGameplayInteropCommonActionsFloat : uint8
-{
-	// Gameplay
-
-	/** e.g. Deal Damage to NPC/Player/Object */
-	Damage							UMETA(DisplayName = "Damage"),
-
-	/** e.g. Heal NPC/Player/Object (negative damage) */
-	Heal							UMETA(DisplayName = "Heal"),
-
-	/** e.g. Repair durability of an Object */
-	Repair							UMETA(DisplayName = "Repair"),
-
-	/** Used as hidden last entry of Enum for iteration purpose */
-	MAX UMETA(Hidden)
-};
-
-UENUM(BlueprintType, DisplayName = "Common Actions (String)", Category = "GameplayInterop|Common", meta = (Tooltip = "Frequently used Actions with a String-Input Actors send to other Actors."))
-enum class EGameplayInteropCommonActionsString : uint8
-{
-	// Gameplay
-
-	/** e.g. Sets how an Actor is holding something (likely how a Character is holding an Item/Weapon/Actor) */
-	SetHoldingStyle				UMETA(DisplayName = "Set Holding Style"),
-
-	/** Used as hidden last entry of Enum for iteration purpose */
-	MAX UMETA(Hidden)
-};
-
-UENUM(BlueprintType, DisplayName = "Common Data (Vector)", Category = "GameplayInterop|Common", meta = (Tooltip = "Common Data (Vector) often send from one Actor to another"))
-enum class EGameplayInteropCommonDataVector : uint8
-{
-	/** e.g. Aim at a target Point */
-	SetTargetLocation				UMETA(DisplayName = "Set Target Location"),
-
-	/** e.g. Set where something starts */
-	SetOriginLocation				UMETA(DisplayName = "Set Origin Location"),
-
-	/** Used as hidden last entry of Enum for iteration purpose */
-	MAX UMETA(Hidden)
-};
-
-UENUM(BlueprintType, DisplayName = "Common Data (Transform)", Category = "GameplayInterop|Common", meta = (Tooltip = "Common Data (Vector) often send from one Actor to another"))
-enum class EGameplayInteropCommonDataTransform : uint8
-{
-	/** e.g. Drop an Actor at a specific Location/Rotation in the World */
-	DropAtTransform					UMETA(DisplayName = "Drop at Transform"),
-
-	/** Used as hidden last entry of Enum for iteration purpose */
-	MAX UMETA(Hidden)
-};
-
-UENUM(BlueprintType, DisplayName = "Common Data (Actor Object Reference)", Category = "GameplayInterop|Common", meta = (Tooltip = "Common Data (Actor Object Reference) often send from one Actor to another"))
-enum class EGameplayInteropCommonDataActorObjectReference : uint8
-{
-	// Inventory / Ownership / Equipment
-
-	/** e.g. This Actor is picked up by the referenced Actor */
-	PickedUp						UMETA(DisplayName = "Picked Up"),
-
-	/** e.g. Transfer this Actor to target Actor (likely a Container) */
-	TransferTo						UMETA(DisplayName = "Transfer To"),
-
-	// Movement / Control
-
-	/** e.g. Make Target follow an Actor */
-	StartFollow						UMETA(DisplayName = "Start Follow"),
-
-	/** Used as hidden last entry of Enum for iteration purpose */
+	// Used as hidden last entry of Enum for iteration purpose
 	MAX UMETA(Hidden)
 };

@@ -83,6 +83,16 @@ bool UGameplayInteropFunctionLibrary::GetNameFromCommonCommand(const EGameplayIn
 	case EGameplayInteropCommonActions::Close: Name = TEXT("Close"); return true;
 	case EGameplayInteropCommonActions::Lock: Name = TEXT("Lock"); return true;
 	case EGameplayInteropCommonActions::Unlock: Name = TEXT("Unlock"); return true;
+	case EGameplayInteropCommonActions::Damage: Name = TEXT("Damage"); return true;
+	case EGameplayInteropCommonActions::Heal: Name = TEXT("Heal"); return true;
+	case EGameplayInteropCommonActions::Repair: Name = TEXT("Repair"); return true;
+	case EGameplayInteropCommonActions::SetHoldingStyle: Name = TEXT("SetHoldingStyle"); return true;
+	case EGameplayInteropCommonActions::SetTargetLocation: Name = TEXT("SetTargetLocation"); return true;
+	case EGameplayInteropCommonActions::SetOriginLocation: Name = TEXT("SetOriginLocation"); return true;
+	case EGameplayInteropCommonActions::DropAt: Name = TEXT("DropAt"); return true;
+	case EGameplayInteropCommonActions::PickedUpBy: Name = TEXT("PickedUpBy"); return true;
+	case EGameplayInteropCommonActions::TransferTo: Name = TEXT("TransferTo"); return true;
+	case EGameplayInteropCommonActions::StartFollow: Name = TEXT("StartFollow"); return true;
 	default:
 		Name = NAME_None;
 		return false;
@@ -120,96 +130,26 @@ bool UGameplayInteropFunctionLibrary::IsCommandNameKnownAsCommonCommand(const FN
 	if (CommandName == TEXT("Close")) { Command = EGameplayInteropCommonActions::Close; return true; }
 	if (CommandName == TEXT("Lock")) { Command = EGameplayInteropCommonActions::Lock; return true; }
 	if (CommandName == TEXT("Unlock")) { Command = EGameplayInteropCommonActions::Unlock; return true; }
+	if (CommandName == TEXT("Damage")) { Command = EGameplayInteropCommonActions::Damage; return true; }
+	if (CommandName == TEXT("Heal")) { Command = EGameplayInteropCommonActions::Heal; return true; }
+	if (CommandName == TEXT("Repair")) { Command = EGameplayInteropCommonActions::Repair; return true; }
+	if (CommandName == TEXT("SetHoldingStyle")) { Command = EGameplayInteropCommonActions::SetHoldingStyle; return true; }
+	if (CommandName == TEXT("SetTargetLocation")) { Command = EGameplayInteropCommonActions::SetTargetLocation; return true; }
+	if (CommandName == TEXT("SetOriginLocation")) { Command = EGameplayInteropCommonActions::SetOriginLocation; return true; }
+	if (CommandName == TEXT("DropAt")) { Command = EGameplayInteropCommonActions::DropAt; return true; }
+	if (CommandName == TEXT("PickedUpBy")) { Command = EGameplayInteropCommonActions::PickedUpBy; return true; }
+	if (CommandName == TEXT("TransferTo")) { Command = EGameplayInteropCommonActions::TransferTo; return true; }
+	if (CommandName == TEXT("StartFollow")) { Command = EGameplayInteropCommonActions::StartFollow; return true; }
 	return false;
 }
 
-bool UGameplayInteropFunctionLibrary::GetNameFromCommonDataFloat(const EGameplayInteropCommonActionsFloat Data, FName& Name)
+bool UGameplayInteropFunctionLibrary::SendAction(AActor* Target, UGameplayInteropComponent* Origin, FName Name, FPropertiesCollection Payload, bool Reliable, FString& Message)
 {
-	switch (Data)
-	{
-	case EGameplayInteropCommonActionsFloat::Damage: Name = TEXT("Damage"); return true;
-	case EGameplayInteropCommonActionsFloat::Heal: Name = TEXT("Heal"); return true;
-	case EGameplayInteropCommonActionsFloat::Repair: Name = TEXT("Repair"); return true;
-	default: Name = NAME_None; return false;
-	}
-}
-
-bool UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataFloat(const FName DataName, EGameplayInteropCommonActionsFloat& Data)
-{
-	Data = EGameplayInteropCommonActionsFloat::MAX;
-	if (DataName == TEXT("Damage")) { Data = EGameplayInteropCommonActionsFloat::Damage; return true; }
-	if (DataName == TEXT("Heal")) { Data = EGameplayInteropCommonActionsFloat::Heal; return true; }
-	if (DataName == TEXT("Repair")) { Data = EGameplayInteropCommonActionsFloat::Repair; return true; }
 	return false;
 }
 
-bool UGameplayInteropFunctionLibrary::GetNameFromCommonDataString(const EGameplayInteropCommonActionsString Data, FName& Name)
+bool UGameplayInteropFunctionLibrary::SendCommonAction(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Action, FPropertiesCollection Payload, bool Reliable, FString& Message)
 {
-	switch (Data)
-	{
-	case EGameplayInteropCommonActionsString::SetHoldingStyle: Name = TEXT("SetHoldingStyle"); return true;
-	default: Name = NAME_None; return false;
-	}
-}
-
-bool UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataString(const FName DataName, EGameplayInteropCommonActionsString& Data)
-{
-	Data = EGameplayInteropCommonActionsString::MAX;
-	if (DataName == TEXT("SetHoldingStyle")) { Data = EGameplayInteropCommonActionsString::SetHoldingStyle; return true; }
-	return false;
-}
-
-bool UGameplayInteropFunctionLibrary::GetNameFromCommonDataVector(const EGameplayInteropCommonDataVector Data, FName& Name)
-{
-	switch (Data)
-	{
-	case EGameplayInteropCommonDataVector::SetTargetLocation: Name = TEXT("SetTargetLocation"); return true;
-	case EGameplayInteropCommonDataVector::SetOriginLocation: Name = TEXT("SetOriginLocation"); return true;
-	default: Name = NAME_None; return false;
-	}
-}
-
-bool UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataVector(const FName DataName, EGameplayInteropCommonDataVector& Data)
-{
-	Data = EGameplayInteropCommonDataVector::MAX;
-	if (DataName == TEXT("SetTargetLocation")) { Data = EGameplayInteropCommonDataVector::SetTargetLocation; return true; }
-	if (DataName == TEXT("SetOriginLocation")) { Data = EGameplayInteropCommonDataVector::SetOriginLocation; return true; }
-	return false;
-}
-
-bool UGameplayInteropFunctionLibrary::GetNameFromCommonDataTransform(const EGameplayInteropCommonDataTransform Data, FName& Name)
-{
-	switch (Data)
-	{
-	case EGameplayInteropCommonDataTransform::DropAtTransform: Name = TEXT("DropAtTransform"); return true;
-	default: Name = NAME_None; return false;
-	}
-}
-
-bool UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataTransform(const FName DataName, EGameplayInteropCommonDataTransform& Data)
-{
-	Data = EGameplayInteropCommonDataTransform::MAX;
-	if (DataName == TEXT("DropAtTransform")) { Data = EGameplayInteropCommonDataTransform::DropAtTransform; return true; }
-	return false;
-}
-
-bool UGameplayInteropFunctionLibrary::GetNameFromCommonDataActorObjectReference(const EGameplayInteropCommonDataActorObjectReference Data, FName& Name)
-{
-	switch (Data)
-	{
-	case EGameplayInteropCommonDataActorObjectReference::PickedUp: Name = TEXT("PickedUp"); return true;
-	case EGameplayInteropCommonDataActorObjectReference::TransferTo: Name = TEXT("TransferTo"); return true;
-	case EGameplayInteropCommonDataActorObjectReference::StartFollow: Name = TEXT("StartFollow"); return true;
-	default: Name = NAME_None; return false;
-	}
-}
-
-bool UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataActorObjectReference(const FName DataName, EGameplayInteropCommonDataActorObjectReference& Data)
-{
-	Data = EGameplayInteropCommonDataActorObjectReference::MAX;
-	if (DataName == TEXT("PickedUp")) { Data = EGameplayInteropCommonDataActorObjectReference::PickedUp; return true; }
-	if (DataName == TEXT("TransferTo")) { Data = EGameplayInteropCommonDataActorObjectReference::TransferTo; return true; }
-	if (DataName == TEXT("StartFollow")) { Data = EGameplayInteropCommonDataActorObjectReference::StartFollow; return true; }
 	return false;
 }
 
@@ -468,6 +408,8 @@ bool UGameplayInteropFunctionLibrary::SendCommonCommand(AActor* Target, UGamepla
 	return SendCommand(Target, Origin, CommandName, Reliable, Message);
 }
 
+/*
+
 bool UGameplayInteropFunctionLibrary::SendCommonFloat(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsFloat Data, double Value, bool Reliable, FString& Message)
 {
 	FName DataName;
@@ -502,3 +444,5 @@ bool UGameplayInteropFunctionLibrary::SendCommonActorObjectReference(AActor* Tar
 	if (!GetNameFromCommonDataActorObjectReference(Data, DataName)) { Message = TEXT("Unknown Common Actor Object Reference Data"); return false; }
 	return SendActorObjectReference(Target, Origin, DataName, Value, Reliable, Message);
 }
+
+*/

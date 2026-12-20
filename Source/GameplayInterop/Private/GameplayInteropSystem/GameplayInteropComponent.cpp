@@ -77,6 +77,7 @@ void UGameplayInteropComponent::SendFloat_Implementation(UGameplayInteropCompone
 	OnFloatReceived.Broadcast(Name, Value, Origin);
 }
 
+/*
 void UGameplayInteropComponent::SendCommonActionFloat_Implementation(UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsFloat Action, double Value)
 {
 	FName Name;
@@ -88,6 +89,7 @@ void UGameplayInteropComponent::SendCommonActionFloat_Implementation(UGameplayIn
 		OnCommonActionFloatReceived.Broadcast(Action, Value, Origin);
 	}
 }
+*/
 
 void UGameplayInteropComponent::SendString_Implementation(UGameplayInteropComponent* Origin, FName Name, const FString& Value)
 {
@@ -95,6 +97,7 @@ void UGameplayInteropComponent::SendString_Implementation(UGameplayInteropCompon
 	OnStringReceived.Broadcast(Name, Value, Origin);
 }
 
+/*
 void UGameplayInteropComponent::SendCommonActionString_Implementation(UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsString Action, const FString& Value)
 {
 	FName Name;
@@ -106,6 +109,7 @@ void UGameplayInteropComponent::SendCommonActionString_Implementation(UGameplayI
 		OnCommonActionStringReceived.Broadcast(Action, Value, Origin);
 	}
 }
+*/
 
 void UGameplayInteropComponent::SendVector_Implementation(UGameplayInteropComponent* Origin, FName Name, FVector Value)
 {
@@ -113,6 +117,7 @@ void UGameplayInteropComponent::SendVector_Implementation(UGameplayInteropCompon
 	OnVectorReceived.Broadcast(Name, Value, Origin);
 }
 
+/*
 void UGameplayInteropComponent::SendCommonVector_Implementation(UGameplayInteropComponent* Origin, EGameplayInteropCommonDataVector Data, FVector Value)
 {
 	FName Name;
@@ -124,6 +129,7 @@ void UGameplayInteropComponent::SendCommonVector_Implementation(UGameplayInterop
 		OnCommonDataVectorReceived.Broadcast(Data, Value, Origin);
 	}
 }
+*/
 
 void UGameplayInteropComponent::SendRotator_Implementation(UGameplayInteropComponent* Origin, FName Name, FRotator Value)
 {
@@ -137,6 +143,7 @@ void UGameplayInteropComponent::SendTransform_Implementation(UGameplayInteropCom
 	OnTransformReceived.Broadcast(Name, Value, Origin);
 }
 
+/*
 void UGameplayInteropComponent::SendCommonTransform_Implementation(UGameplayInteropComponent* Origin, EGameplayInteropCommonDataTransform Data, FTransform Value)
 {
 	FName Name;
@@ -148,6 +155,7 @@ void UGameplayInteropComponent::SendCommonTransform_Implementation(UGameplayInte
 		OnCommonDataTransformReceived.Broadcast(Data, Value, Origin);
 	}
 }
+*/
 
 void UGameplayInteropComponent::SendVector2D_Implementation(UGameplayInteropComponent* Origin, FName Name, FVector2D Value)
 {
@@ -167,6 +175,7 @@ void UGameplayInteropComponent::SendActorObjectReference_Implementation(UGamepla
 	OnActorObjectReferenceReceived.Broadcast(Name, Value, Origin);
 }
 
+/*
 void UGameplayInteropComponent::SendCommonActorObjectReference_Implementation(UGameplayInteropComponent* Origin, EGameplayInteropCommonDataActorObjectReference Data, AActor* Value)
 {
 	FName Name;
@@ -178,6 +187,7 @@ void UGameplayInteropComponent::SendCommonActorObjectReference_Implementation(UG
 		OnCommonDataActorObjectReferenceReceived.Broadcast(Data, Value, Origin);
 	}
 }
+*/
 
 void UGameplayInteropComponent::SendActorClassReference_Implementation(UGameplayInteropComponent* Origin, FName Name, TSubclassOf<AActor> Value)
 {

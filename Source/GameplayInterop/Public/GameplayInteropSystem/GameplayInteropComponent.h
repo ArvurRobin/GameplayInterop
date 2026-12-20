@@ -8,6 +8,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 #include "Net/UnrealNetwork.h"
 #include "Components/ActorComponent.h"
 #include "GameplayInteropStructs.h"
+#include "../GameplayInteropGeneralStructs.h"
 #include "../PropertiesSystem/PropertiesStructs.h"
 #include "GameplayInteropFunctionLibrary.h"
 #include "GameplayInteropComponent.generated.h"
@@ -16,11 +17,6 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FGameplayInteropSendCommandDelegate
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FGameplayInteropSendDataDelegate, FName, Name, TEnumAsByte<EGameplayInteropDataType>, DataType, bool, IsArray, UGameplayInteropComponent*, Origin);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FGameplayInteropSendCommonActionDelegate, EGameplayInteropCommonActions, Action, UGameplayInteropComponent*, Origin);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendCommonActionFloatDelegate, EGameplayInteropCommonActionsFloat, Action, double, Value, UGameplayInteropComponent*, Origin);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendCommonActionStringDelegate, EGameplayInteropCommonActionsString, Action, FString, Value, UGameplayInteropComponent*, Origin);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendCommonDataVectorDelegate, EGameplayInteropCommonDataVector, Name, FVector, Value, UGameplayInteropComponent*, Origin);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendCommonDataTransformDelegate, EGameplayInteropCommonDataTransform, Name, FTransform, Value, UGameplayInteropComponent*, Origin);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendCommonDataActorObjectReferenceDelegate, EGameplayInteropCommonDataActorObjectReference, Name, AActor*, Value, UGameplayInteropComponent*, Origin);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendBoolDelegate, FName, Name, bool, Value, UGameplayInteropComponent*, Origin);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FGameplayInteropSendByteDelegate, FName, Name, uint8, Value, UGameplayInteropComponent*, Origin);
@@ -82,12 +78,6 @@ public:
 	FGameplayInteropSendCommonActionDelegate OnCommonActionReceived;
 
 	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
-	FGameplayInteropSendCommonActionFloatDelegate OnCommonActionFloatReceived;
-
-	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
-	FGameplayInteropSendCommonActionStringDelegate OnCommonActionStringReceived;
-
-	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
 	FGameplayInteropSendCommandDelegate OnAnyCommandReceived;
 
 	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
@@ -95,15 +85,6 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
 	FGameplayInteropSendCommandDelegate OnUnexpectedCommandReceived;
-
-	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
-	FGameplayInteropSendCommonDataVectorDelegate OnCommonDataVectorReceived;
-
-	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
-	FGameplayInteropSendCommonDataTransformDelegate OnCommonDataTransformReceived;
-
-	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
-	FGameplayInteropSendCommonDataActorObjectReferenceDelegate OnCommonDataActorObjectReferenceReceived;
 
 	UPROPERTY(BlueprintAssignable, Category = "GameplayInterop|Communication|Events")
 	FGameplayInteropSendDataDelegate OnAnyDataReceived;
@@ -263,15 +244,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Incoming|Common", meta = (DisplayName = "Expected Incoming Common Actions"))
 	TSet<EGameplayInteropCommonActions> IncomingCommonActions;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Incoming|Common|Data", meta = (DisplayName = "Expected Incoming Common Data - Vector"))
-	TSet<EGameplayInteropCommonDataVector> IncomingCommonDataVector;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Incoming|Common|Data", meta = (DisplayName = "Expected Incoming Common Data - Transform"))
-	TSet<EGameplayInteropCommonDataTransform> IncomingCommonDataTransform;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Incoming|Common|Data", meta = (DisplayName = "Expected Incoming Common Data - Actor Reference"))
-	TSet<EGameplayInteropCommonDataActorObjectReference> IncomingCommonDataActorReference;
-
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Incoming|Custom", meta = (DisplayName = "Expected Incoming Commands"))
 	TSet<FName> IncomingCommands;
 
@@ -280,15 +252,6 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Outgoing|Common", meta = (DisplayName = "Registered Outgoing Common Actions"))
 	TSet<EGameplayInteropCommonActions> OutgoingCommonActions;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Outgoing|Common|Data", meta = (DisplayName = "Registered Outgoing Common Data - Vector"))
-	TSet<EGameplayInteropCommonDataVector> OutgoingCommonDataVector;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Outgoing|Common|Data", meta = (DisplayName = "Registered Outgoing Common Data - Transform"))
-	TSet<EGameplayInteropCommonDataTransform> OutgoingCommonDataTransform;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Outgoing|Common|Data", meta = (DisplayName = "Registered Outgoing Common Data - Actor Reference"))
-	TSet<EGameplayInteropCommonDataActorObjectReference> OutgoingCommonDataActorReference;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "GameplayInterop|Outgoing|Custom", meta = (DisplayName = "Registered Outgoing Commands"))
 	TSet<FName> OutgoingCommands;
@@ -324,29 +287,17 @@ public:
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendFloat(UGameplayInteropComponent* Origin, FName Name, double Value);
 
-	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Common|Single Variables")
-	void SendCommonActionFloat(UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsFloat Action, double Value);
-
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendString(UGameplayInteropComponent* Origin, FName Name, const FString& Value);
 
-	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Common|Single Variables")
-	void SendCommonActionString(UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsString Action, const FString& Value);
-
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendVector(UGameplayInteropComponent* Origin, FName Name, FVector Value);
-
-	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Common|Single Variables")
-	void SendCommonVector(UGameplayInteropComponent* Origin, EGameplayInteropCommonDataVector Data, FVector Value);
 
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendRotator(UGameplayInteropComponent* Origin, FName Name, FRotator Value);
 
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendTransform(UGameplayInteropComponent* Origin, FName Name, FTransform Value);
-
-	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Common|Single Variables")
-	void SendCommonTransform(UGameplayInteropComponent* Origin, EGameplayInteropCommonDataTransform Data, FTransform Value);
 
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendVector2D(UGameplayInteropComponent* Origin, FName Name, FVector2D Value);
@@ -356,9 +307,6 @@ public:
 
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendActorObjectReference(UGameplayInteropComponent* Origin, FName Name, AActor* Value);
-
-	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Common|Single Variables")
-	void SendCommonActorObjectReference(UGameplayInteropComponent* Origin, EGameplayInteropCommonDataActorObjectReference Data, AActor* Value);
 
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Communication|Send|Single Variables")
 	void SendActorClassReference(UGameplayInteropComponent* Origin, FName Name, TSubclassOf<AActor> Value);

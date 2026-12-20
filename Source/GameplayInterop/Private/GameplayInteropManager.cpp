@@ -1630,6 +1630,7 @@ void AGameplayInteropManager::ProcessSendFloat(AActor* Target, FName Name, AActo
 
 	if (Mapping.Name.IsNone())
 	{
+		/*
 		EGameplayInteropCommonActionsFloat Data;
 		if (UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataFloat(Name, Data))
 		{
@@ -1639,6 +1640,9 @@ void AGameplayInteropManager::ProcessSendFloat(AActor* Target, FName Name, AActo
 		{
 			TargetComponent->SendFloat(OriginComponent, Name, Value);
 		}
+		*/
+
+		TargetComponent->SendFloat(OriginComponent, Name, Value);
 		return;
 	}
 
@@ -1705,6 +1709,7 @@ void AGameplayInteropManager::ProcessSendString(AActor* Target, FName Name, AAct
 
 	if (Mapping.Name.IsNone())
 	{
+		/*
 		EGameplayInteropCommonActionsString Data;
 		if (UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataString(Name, Data))
 		{
@@ -1714,6 +1719,9 @@ void AGameplayInteropManager::ProcessSendString(AActor* Target, FName Name, AAct
 		{
 			TargetComponent->SendString(OriginComponent, Name, Value);
 		}
+		*/
+
+		TargetComponent->SendString(OriginComponent, Name, Value);
 		return;
 	}
 
@@ -1774,6 +1782,7 @@ void AGameplayInteropManager::ProcessSendVector(AActor* Target, FName Name, AAct
 
 	if (Mapping.Name.IsNone())
 	{
+		/*
 		EGameplayInteropCommonDataVector Data;
 		if (UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataVector(Name, Data))
 		{
@@ -1783,6 +1792,9 @@ void AGameplayInteropManager::ProcessSendVector(AActor* Target, FName Name, AAct
 		{
 			TargetComponent->SendVector(OriginComponent, Name, Value);
 		}
+		*/
+
+		TargetComponent->SendVector(OriginComponent, Name, Value);
 		return;
 	}
 
@@ -1844,6 +1856,7 @@ void AGameplayInteropManager::ProcessSendTransform(AActor* Target, FName Name, A
 
 	if (Mapping.Name.IsNone())
 	{
+		/*
 		EGameplayInteropCommonDataTransform Data;
 		if (UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataTransform(Name, Data))
 		{
@@ -1853,6 +1866,9 @@ void AGameplayInteropManager::ProcessSendTransform(AActor* Target, FName Name, A
 		{
 			TargetComponent->SendTransform(OriginComponent, Name, Value);
 		}
+		*/
+
+		TargetComponent->SendTransform(OriginComponent, Name, Value);
 		return;
 	}
 
@@ -1945,6 +1961,7 @@ void AGameplayInteropManager::ProcessSendActorObjectReference(AActor* Target, FN
 
 	if (Mapping.Name.IsNone())
 	{
+		/*
 		EGameplayInteropCommonDataActorObjectReference Data;
 		if (UGameplayInteropFunctionLibrary::IsDataNameKnownAsCommonDataActorObjectReference(Name, Data))
 		{
@@ -1954,6 +1971,9 @@ void AGameplayInteropManager::ProcessSendActorObjectReference(AActor* Target, FN
 		{
 			TargetComponent->SendActorObjectReference(OriginComponent, Name, Value);
 		}
+		*/
+
+		TargetComponent->SendActorObjectReference(OriginComponent, Name, Value);
 		return;
 	}
 

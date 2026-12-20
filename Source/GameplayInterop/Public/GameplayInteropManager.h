@@ -17,7 +17,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 #include "GameFramework/GameStateBase.h"
 #include "Net/UnrealNetwork.h"
 #include "Kismet/GameplayStatics.h"
-#include "GameplayInteropStructs.h"
+#include "GameplayInteropGeneralStructs.h"
 #include "GameplayInteropManager.generated.h"
 
 UCLASS()

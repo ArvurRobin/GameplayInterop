@@ -8,7 +8,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "PropertiesConfigComponent.h"
 #include "PropertiesConfigStructs.h"
-#include "../GameplayInteropStructs.h"
+#include "../GameplayInteropGeneralStructs.h"
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 #include "EngineUtils.h"
