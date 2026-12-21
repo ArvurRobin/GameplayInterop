@@ -190,147 +190,147 @@ public:
 
 	#pragma region Properties - Set (Single)
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetBool(AActor* Target, FName Name, bool Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetBool(AActor* Target, FName PropertyName, bool Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetByte(AActor* Target, FName Name, uint8 Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetByte(AActor* Target, FName PropertyName, uint8 Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetInteger(AActor* Target, FName Name, int32 Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetInteger(AActor* Target, FName PropertyName, int32 Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetInteger64(AActor* Target, FName Name, int64 Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetInteger64(AActor* Target, FName PropertyName, int64 Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetFloat(AActor* Target, FName Name, double Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetFloat(AActor* Target, FName PropertyName, double Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetString(AActor* Target, FName Name, const FString& Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetString(AActor* Target, FName PropertyName, const FString& Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetVector(AActor* Target, FName Name, const FVector& Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetVector(AActor* Target, FName PropertyName, const FVector& Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetRotator(AActor* Target, FName Name, const FRotator& Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetRotator(AActor* Target, FName PropertyName, const FRotator& Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetTransform(AActor* Target, FName Name, const FTransform& Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetTransform(AActor* Target, FName PropertyName, const FTransform& Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetVector2D(AActor* Target, FName Name, const FVector2D& Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetVector2D(AActor* Target, FName PropertyName, const FVector2D& Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetLinearColor(AActor* Target, FName Name, const FLinearColor& Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetLinearColor(AActor* Target, FName PropertyName, const FLinearColor& Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetActorObjectReference(AActor* Target, FName Name, AActor* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetActorObjectReference(AActor* Target, FName PropertyName, AActor* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetActorClassReference(AActor* Target, FName Name, TSubclassOf<AActor> Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetActorClassReference(AActor* Target, FName PropertyName, TSubclassOf<AActor> Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetObjectReference(AActor* Target, FName Name, UObject* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetObjectReference(AActor* Target, FName PropertyName, UObject* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetObjectClassReference(AActor* Target, FName Name, TSubclassOf<UObject> Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetObjectClassReference(AActor* Target, FName PropertyName, TSubclassOf<UObject> Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetActorComponentObjectReference(AActor* Target, FName Name, UActorComponent* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetActorComponentObjectReference(AActor* Target, FName PropertyName, UActorComponent* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetActorComponentClassReference(AActor* Target, FName Name, TSubclassOf<UActorComponent> Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetActorComponentClassReference(AActor* Target, FName PropertyName, TSubclassOf<UActorComponent> Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetTexture2DReference(AActor* Target, FName Name, UTexture2D* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetTexture2DReference(AActor* Target, FName PropertyName, UTexture2D* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetMaterialReference(AActor* Target, FName Name, UMaterialInterface* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetMaterialReference(AActor* Target, FName PropertyName, UMaterialInterface* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetStaticMeshReference(AActor* Target, FName Name, UStaticMesh* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetStaticMeshReference(AActor* Target, FName PropertyName, UStaticMesh* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetSkeletalMeshReference(AActor* Target, FName Name, USkeletalMesh* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetSkeletalMeshReference(AActor* Target, FName PropertyName, USkeletalMesh* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetSoundReference(AActor* Target, FName Name, USoundBase* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetSoundReference(AActor* Target, FName PropertyName, USoundBase* Value, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Single")
-	static bool SetNiagaraSystemReference(AActor* Target, FName Name, UNiagaraSystem* Value, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Single")
+	static bool SetNiagaraSystemReference(AActor* Target, FName PropertyName, UNiagaraSystem* Value, bool bReliable, FString& Message);
 
 	#pragma endregion
 
 	#pragma region Properties - Set (Arrays)
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetBoolArray(AActor* Target, FName Name, const TArray<bool>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetBoolArray(AActor* Target, FName PropertyName, const TArray<bool>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetByteArray(AActor* Target, FName Name, const TArray<uint8>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetByteArray(AActor* Target, FName PropertyName, const TArray<uint8>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetIntegerArray(AActor* Target, FName Name, const TArray<int32>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetIntegerArray(AActor* Target, FName PropertyName, const TArray<int32>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetInteger64Array(AActor* Target, FName Name, const TArray<int64>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetInteger64Array(AActor* Target, FName PropertyName, const TArray<int64>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetFloatArray(AActor* Target, FName Name, const TArray<double>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetFloatArray(AActor* Target, FName PropertyName, const TArray<double>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetStringArray(AActor* Target, FName Name, const TArray<FString>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetStringArray(AActor* Target, FName PropertyName, const TArray<FString>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetVectorArray(AActor* Target, FName Name, const TArray<FVector>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetVectorArray(AActor* Target, FName PropertyName, const TArray<FVector>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetRotatorArray(AActor* Target, FName Name, const TArray<FRotator>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetRotatorArray(AActor* Target, FName PropertyName, const TArray<FRotator>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetTransformArray(AActor* Target, FName Name, const TArray<FTransform>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetTransformArray(AActor* Target, FName PropertyName, const TArray<FTransform>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetVector2DArray(AActor* Target, FName Name, const TArray<FVector2D>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetVector2DArray(AActor* Target, FName PropertyName, const TArray<FVector2D>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetLinearColorArray(AActor* Target, FName Name, const TArray<FLinearColor>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetLinearColorArray(AActor* Target, FName PropertyName, const TArray<FLinearColor>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetActorObjectReferenceArray(AActor* Target, FName Name, const TArray<AActor*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetActorObjectReferenceArray(AActor* Target, FName PropertyName, const TArray<AActor*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetActorClassReferenceArray(AActor* Target, FName Name, const TArray<TSubclassOf<AActor>>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetActorClassReferenceArray(AActor* Target, FName PropertyName, const TArray<TSubclassOf<AActor>>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetObjectReferenceArray(AActor* Target, FName Name, const TArray<UObject*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetObjectReferenceArray(AActor* Target, FName PropertyName, const TArray<UObject*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetObjectClassReferenceArray(AActor* Target, FName Name, const TArray<TSubclassOf<UObject>>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetObjectClassReferenceArray(AActor* Target, FName PropertyName, const TArray<TSubclassOf<UObject>>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetActorComponentObjectReferenceArray(AActor* Target, FName Name, const TArray<UActorComponent*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetActorComponentObjectReferenceArray(AActor* Target, FName PropertyName, const TArray<UActorComponent*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetActorComponentClassReferenceArray(AActor* Target, FName Name, const TArray<TSubclassOf<UActorComponent>>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetActorComponentClassReferenceArray(AActor* Target, FName PropertyName, const TArray<TSubclassOf<UActorComponent>>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetTexture2DReferenceArray(AActor* Target, FName Name, const TArray<UTexture2D*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetTexture2DReferenceArray(AActor* Target, FName PropertyName, const TArray<UTexture2D*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetMaterialReferenceArray(AActor* Target, FName Name, const TArray<UMaterialInterface*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetMaterialReferenceArray(AActor* Target, FName PropertyName, const TArray<UMaterialInterface*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetStaticMeshReferenceArray(AActor* Target, FName Name, const TArray<UStaticMesh*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetStaticMeshReferenceArray(AActor* Target, FName PropertyName, const TArray<UStaticMesh*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetSkeletalMeshReferenceArray(AActor* Target, FName Name, const TArray<USkeletalMesh*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetSkeletalMeshReferenceArray(AActor* Target, FName PropertyName, const TArray<USkeletalMesh*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetSoundReferenceArray(AActor* Target, FName Name, const TArray<USoundBase*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetSoundReferenceArray(AActor* Target, FName PropertyName, const TArray<USoundBase*>& Values, bool bReliable, FString& Message);
 
-	UFUNCTION(BlueprintCallable, Category = "Properties|Set|Arrays")
-	static bool SetNiagaraSystemReferenceArray(AActor* Target, FName Name, const TArray<UNiagaraSystem*>& Values, bool bReliable, FString& Message);
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Properties|Set|Arrays")
+	static bool SetNiagaraSystemReferenceArray(AActor* Target, FName PropertyName, const TArray<UNiagaraSystem*>& Values, bool bReliable, FString& Message);
 
 	#pragma endregion
 

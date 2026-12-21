@@ -172,7 +172,7 @@ public:
 	bool IsPropertyReadOnly(FName Name, EGameplayInteropDataType DataType, bool IsArray) const;
 
 	UFUNCTION(Category = "GameplayInterop|Properties")
-	bool HasAnyVariables() const;
+	bool HasAnyProperties() const;
 
 	// Bool
 	UFUNCTION() int32 GetBoolIndex(FName Name) const;

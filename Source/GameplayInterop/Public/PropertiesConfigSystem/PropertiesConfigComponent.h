@@ -31,7 +31,7 @@ public:
 	void ApplyConfigEntry(const FPropertyConfigEntry& ConfigEntry);
 
 	UFUNCTION()
-	void InitializeConfigToPropertiesComponent(bool overrideProperties);
+	void InitializeConfigToPropertiesComponent(bool bOverrideProperties);
 
 public:
 	UPROPERTY()

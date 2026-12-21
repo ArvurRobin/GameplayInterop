@@ -330,869 +330,1665 @@ void UPropertiesFunctionLibrary::GetNiagaraSystemReferenceArray(AActor* Actor, F
 
 #pragma endregion
 
-#pragma region Set (Single)
+#pragma region Properties - Set (Single)
 
-bool UPropertiesFunctionLibrary::SetBool(AActor* Target, FName Name, bool Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetBool(AActor* Target, FName PropertyName, bool Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetBoolReliable(Target, Name, Value); } else { Handle->SetBoolUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetBool(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetBoolReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetBoolUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetByte(AActor* Target, FName Name, uint8 Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetByte(AActor* Target, FName PropertyName, uint8 Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetByteReliable(Target, Name, Value); } else { Handle->SetByteUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetByte(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetByteReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetByteUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetInteger(AActor* Target, FName Name, int32 Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetInteger(AActor* Target, FName PropertyName, int32 Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetIntegerReliable(Target, Name, Value); } else { Handle->SetIntegerUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetInteger(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetIntegerReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetIntegerUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetInteger64(AActor* Target, FName Name, int64 Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetInteger64(AActor* Target, FName PropertyName, int64 Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetInteger64Reliable(Target, Name, Value); } else { Handle->SetInteger64Unreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetInteger64(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetInteger64Reliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetInteger64Unreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetFloat(AActor* Target, FName Name, double Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetFloat(AActor* Target, FName PropertyName, double Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetFloatReliable(Target, Name, Value); } else { Handle->SetFloatUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetFloat(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetFloatReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetFloatUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetString(AActor* Target, FName Name, const FString& Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetString(AActor* Target, FName PropertyName, const FString& Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetStringReliable(Target, Name, Value); } else { Handle->SetStringUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetString(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetStringReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetStringUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetVector(AActor* Target, FName Name, const FVector& Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetVector(AActor* Target, FName PropertyName, const FVector& Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetVectorReliable(Target, Name, Value); } else { Handle->SetVectorUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetVector(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetVectorReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetVectorUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetRotator(AActor* Target, FName Name, const FRotator& Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetRotator(AActor* Target, FName PropertyName, const FRotator& Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetRotatorReliable(Target, Name, Value); } else { Handle->SetRotatorUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetRotator(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetRotatorReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetRotatorUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetTransform(AActor* Target, FName Name, const FTransform& Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetTransform(AActor* Target, FName PropertyName, const FTransform& Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetTransformReliable(Target, Name, Value); } else { Handle->SetTransformUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetTransform(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetTransformReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetTransformUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetVector2D(AActor* Target, FName Name, const FVector2D& Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetVector2D(AActor* Target, FName PropertyName, const FVector2D& Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetVector2DReliable(Target, Name, Value); } else { Handle->SetVector2DUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetVector2D(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetVector2DReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetVector2DUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetLinearColor(AActor* Target, FName Name, const FLinearColor& Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetLinearColor(AActor* Target, FName PropertyName, const FLinearColor& Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetLinearColorReliable(Target, Name, Value); } else { Handle->SetLinearColorUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetLinearColor(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetLinearColorReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetLinearColorUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorObjectReference(AActor* Target, FName Name, AActor* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorObjectReference(AActor* Target, FName PropertyName, AActor* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetActorObjectReferenceReliable(Target, Name, Value); } else { Handle->SetActorObjectReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetActorObjectReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetActorObjectReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetActorObjectReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorClassReference(AActor* Target, FName Name, TSubclassOf<AActor> Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorClassReference(AActor* Target, FName PropertyName, TSubclassOf<AActor> Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetActorClassReferenceReliable(Target, Name, Value); } else { Handle->SetActorClassReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	if (!Target->HasAuthority()) { Message = TEXT("Call unsuccessful!"); return false; }
-	Comp->SetActorClassReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetActorClassReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetActorClassReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetObjectReference(AActor* Target, FName Name, UObject* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetObjectReference(AActor* Target, FName PropertyName, UObject* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetObjectReferenceReliable(Target, Name, Value); } else { Handle->SetObjectReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetObjectReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetObjectReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetObjectReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetObjectClassReference(AActor* Target, FName Name, TSubclassOf<UObject> Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetObjectClassReference(AActor* Target, FName PropertyName, TSubclassOf<UObject> Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetObjectClassReferenceReliable(Target, Name, Value); } else { Handle->SetObjectClassReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	if (!Target->HasAuthority()) { Message = TEXT("Call unsuccessful!"); return false; }
-	Comp->SetObjectClassReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetObjectClassReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetObjectClassReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorComponentObjectReference(AActor* Target, FName Name, UActorComponent* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorComponentObjectReference(AActor* Target, FName PropertyName, UActorComponent* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetActorComponentObjectReferenceReliable(Target, Name, Value); } else { Handle->SetActorComponentObjectReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetActorComponentObjectReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetActorComponentObjectReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetActorComponentObjectReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorComponentClassReference(AActor* Target, FName Name, TSubclassOf<UActorComponent> Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorComponentClassReference(AActor* Target, FName PropertyName, TSubclassOf<UActorComponent> Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetActorComponentClassReferenceReliable(Target, Name, Value); } else { Handle->SetActorComponentClassReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	if (!Target->HasAuthority()) { Message = TEXT("Call unsuccessful!"); return false; }
-	Comp->SetActorComponentClassReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetActorComponentClassReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetActorComponentClassReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetTexture2DReference(AActor* Target, FName Name, UTexture2D* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetTexture2DReference(AActor* Target, FName PropertyName, UTexture2D* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetTexture2DReferenceReliable(Target, Name, Value); } else { Handle->SetTexture2DReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetTexture2DReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetTexture2DReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetTexture2DReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetMaterialReference(AActor* Target, FName Name, UMaterialInterface* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetMaterialReference(AActor* Target, FName PropertyName, UMaterialInterface* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetMaterialReferenceReliable(Target, Name, Value); } else { Handle->SetMaterialReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetMaterialReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetMaterialReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetMaterialReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetStaticMeshReference(AActor* Target, FName Name, UStaticMesh* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetStaticMeshReference(AActor* Target, FName PropertyName, UStaticMesh* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetStaticMeshReferenceReliable(Target, Name, Value); } else { Handle->SetStaticMeshReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetStaticMeshReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetStaticMeshReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetStaticMeshReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetSkeletalMeshReference(AActor* Target, FName Name, USkeletalMesh* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetSkeletalMeshReference(AActor* Target, FName PropertyName, USkeletalMesh* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetSkeletalMeshReferenceReliable(Target, Name, Value); } else { Handle->SetSkeletalMeshReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetSkeletalMeshReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetSkeletalMeshReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetSkeletalMeshReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetSoundReference(AActor* Target, FName Name, USoundBase* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetSoundReference(AActor* Target, FName PropertyName, USoundBase* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetSoundReferenceReliable(Target, Name, Value); } else { Handle->SetSoundReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetSoundReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetSoundReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetSoundReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetNiagaraSystemReference(AActor* Target, FName Name, UNiagaraSystem* Value, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetNiagaraSystemReference(AActor* Target, FName PropertyName, UNiagaraSystem* Value, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
+
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (bReliable) { Handle->SetNiagaraSystemReferenceReliable(Target, Name, Value); } else { Handle->SetNiagaraSystemReferenceUnreliable(Target, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SetNiagaraSystemReference(Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+
+	if (!IsValid(Handle))
+	{
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
+	}
+
+	if (bReliable)
+	{
+		Handle->SetNiagaraSystemReferenceReliable(Target, PropertyName, Value);
+	}
+	else
+	{
+		Handle->SetNiagaraSystemReferenceUnreliable(Target, PropertyName, Value);
+	}
+
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
 #pragma endregion
 
-#pragma region Set (Arrays)
+#pragma region Properties - Set (Array)
 
-bool UPropertiesFunctionLibrary::SetBoolArray(AActor* Target, FName Name, const TArray<bool>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetBoolArray(AActor* Target, FName PropertyName, const TArray<bool>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetBoolArrayReliable(Target, Name, Values); }
-		else { Handle->SetBoolArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetBoolArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetBoolArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetBoolArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetByteArray(AActor* Target, FName Name, const TArray<uint8>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetByteArray(AActor* Target, FName PropertyName, const TArray<uint8>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetByteArrayReliable(Target, Name, Values); }
-		else { Handle->SetByteArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetByteArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetByteArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetByteArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetIntegerArray(AActor* Target, FName Name, const TArray<int32>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetIntegerArray(AActor* Target, FName PropertyName, const TArray<int32>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetIntegerArrayReliable(Target, Name, Values); }
-		else { Handle->SetIntegerArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetIntegerArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetIntegerArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetIntegerArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetInteger64Array(AActor* Target, FName Name, const TArray<int64>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetInteger64Array(AActor* Target, FName PropertyName, const TArray<int64>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetInteger64ArrayReliable(Target, Name, Values); }
-		else { Handle->SetInteger64ArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetInteger64ArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetInteger64ArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetInteger64Array(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetFloatArray(AActor* Target, FName Name, const TArray<double>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetFloatArray(AActor* Target, FName PropertyName, const TArray<double>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetFloatArrayReliable(Target, Name, Values); }
-		else { Handle->SetFloatArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetFloatArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetFloatArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetFloatArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetStringArray(AActor* Target, FName Name, const TArray<FString>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetStringArray(AActor* Target, FName PropertyName, const TArray<FString>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetStringArrayReliable(Target, Name, Values); }
-		else { Handle->SetStringArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetStringArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetStringArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetStringArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetVectorArray(AActor* Target, FName Name, const TArray<FVector>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetVectorArray(AActor* Target, FName PropertyName, const TArray<FVector>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetVectorArrayReliable(Target, Name, Values); }
-		else { Handle->SetVectorArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetVectorArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetVectorArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetVectorArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetRotatorArray(AActor* Target, FName Name, const TArray<FRotator>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetRotatorArray(AActor* Target, FName PropertyName, const TArray<FRotator>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetRotatorArrayReliable(Target, Name, Values); }
-		else { Handle->SetRotatorArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetRotatorArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetRotatorArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetRotatorArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetTransformArray(AActor* Target, FName Name, const TArray<FTransform>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetTransformArray(AActor* Target, FName PropertyName, const TArray<FTransform>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetTransformArrayReliable(Target, Name, Values); }
-		else { Handle->SetTransformArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetTransformArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetTransformArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetTransformArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetVector2DArray(AActor* Target, FName Name, const TArray<FVector2D>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetVector2DArray(AActor* Target, FName PropertyName, const TArray<FVector2D>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetVector2DArrayReliable(Target, Name, Values); }
-		else { Handle->SetVector2DArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetVector2DArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetVector2DArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetVector2DArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetLinearColorArray(AActor* Target, FName Name, const TArray<FLinearColor>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetLinearColorArray(AActor* Target, FName PropertyName, const TArray<FLinearColor>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetLinearColorArrayReliable(Target, Name, Values); }
-		else { Handle->SetLinearColorArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetLinearColorArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetLinearColorArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetLinearColorArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorObjectReferenceArray(AActor* Target, FName Name, const TArray<AActor*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorObjectReferenceArray(AActor* Target, FName PropertyName, const TArray<AActor*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetActorObjectReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetActorObjectReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetActorObjectReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetActorObjectReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetActorObjectReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorClassReferenceArray(AActor* Target, FName Name, const TArray<TSubclassOf<AActor>>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorClassReferenceArray(AActor* Target, FName PropertyName, const TArray<TSubclassOf<AActor>>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetActorClassReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetActorClassReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetActorClassReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetActorClassReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetActorClassReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetObjectReferenceArray(AActor* Target, FName Name, const TArray<UObject*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetObjectReferenceArray(AActor* Target, FName PropertyName, const TArray<UObject*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetObjectReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetObjectReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetObjectReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetObjectReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetObjectReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetObjectClassReferenceArray(AActor* Target, FName Name, const TArray<TSubclassOf<UObject>>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetObjectClassReferenceArray(AActor* Target, FName PropertyName, const TArray<TSubclassOf<UObject>>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable)
-		{
-			Handle->SetObjectClassReferenceArrayReliable(Target, Name, Values);
-		}
-		else
-		{
-			Handle->SetObjectClassReferenceArrayUnreliable(Target, Name, Values);
-		}
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetObjectClassReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetObjectClassReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetObjectClassReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorComponentObjectReferenceArray(AActor* Target, FName Name, const TArray<UActorComponent*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorComponentObjectReferenceArray(AActor* Target, FName PropertyName, const TArray<UActorComponent*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetActorComponentObjectReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetActorComponentObjectReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetActorComponentObjectReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetActorComponentObjectReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetActorComponentObjectReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetActorComponentClassReferenceArray(AActor* Target, FName Name, const TArray<TSubclassOf<UActorComponent>>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetActorComponentClassReferenceArray(AActor* Target, FName PropertyName, const TArray<TSubclassOf<UActorComponent>>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetActorComponentClassReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetActorComponentClassReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetActorComponentClassReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetActorComponentClassReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetActorComponentClassReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetTexture2DReferenceArray(AActor* Target, FName Name, const TArray<UTexture2D*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetTexture2DReferenceArray(AActor* Target, FName PropertyName, const TArray<UTexture2D*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetTexture2DReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetTexture2DReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetTexture2DReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetTexture2DReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetTexture2DReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetMaterialReferenceArray(AActor* Target, FName Name, const TArray<UMaterialInterface*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetMaterialReferenceArray(AActor* Target, FName PropertyName, const TArray<UMaterialInterface*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetMaterialReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetMaterialReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetMaterialReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetMaterialReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetMaterialReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetStaticMeshReferenceArray(AActor* Target, FName Name, const TArray<UStaticMesh*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetStaticMeshReferenceArray(AActor* Target, FName PropertyName, const TArray<UStaticMesh*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetStaticMeshReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetStaticMeshReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetStaticMeshReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetStaticMeshReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetStaticMeshReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetSkeletalMeshReferenceArray(AActor* Target, FName Name, const TArray<USkeletalMesh*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetSkeletalMeshReferenceArray(AActor* Target, FName PropertyName, const TArray<USkeletalMesh*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetSkeletalMeshReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetSkeletalMeshReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetSkeletalMeshReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetSkeletalMeshReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetSkeletalMeshReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetSoundReferenceArray(AActor* Target, FName Name, const TArray<USoundBase*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetSoundReferenceArray(AActor* Target, FName PropertyName, const TArray<USoundBase*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetSoundReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetSoundReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetSoundReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetSoundReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetSoundReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 
-bool UPropertiesFunctionLibrary::SetNiagaraSystemReferenceArray(AActor* Target, FName Name, const TArray<UNiagaraSystem*>& Values, bool bReliable, FString& Message)
+bool UPropertiesFunctionLibrary::SetNiagaraSystemReferenceArray(AActor* Target, FName PropertyName, const TArray<UNiagaraSystem*>& Values, bool bReliable, FString& Message)
 {
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target.");
+		return false;
+	}
+
+	if (PropertyName.IsNone())
+	{
+		Message = TEXT("Invalid Property Name.");
+		return false;
+	}
 
 	FString HandleError;
 	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle))
+
+	if (!IsValid(Handle))
 	{
-		if (bReliable) { Handle->SetNiagaraSystemReferenceArrayReliable(Target, Name, Values); }
-		else { Handle->SetNiagaraSystemReferenceArrayUnreliable(Target, Name, Values); }
-		Message = TEXT("Call successful!");
-		return true;
+		Message = TEXT("Failed to find a Player Handle. Property could not be set.");
+		return false;
 	}
 
-	UPropertiesComponent* Comp = EnsureSinglePropertiesComponent(Target, true);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
+	if (bReliable)
+	{
+		Handle->SetNiagaraSystemReferenceArrayReliable(Target, PropertyName, Values);
+	}
+	else
+	{
+		Handle->SetNiagaraSystemReferenceArrayUnreliable(Target, PropertyName, Values);
+	}
 
-	Comp->SetNiagaraSystemReferenceArray(Name, Values);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
+	Message = TEXT("Property successfully sent through Player Handle.");
 	return true;
 }
 

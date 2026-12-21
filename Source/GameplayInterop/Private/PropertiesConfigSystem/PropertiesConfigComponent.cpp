@@ -3,6 +3,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 */
 
 #include "PropertiesConfigSystem/PropertiesConfigComponent.h"
+#include "PropertiesSystem/PropertiesFunctionLibrary.h"
 #include "PropertiesConfigSystem/PropertiesConfigFunctionLibrary.h"
 #include "Net/UnrealNetwork.h"
 
@@ -32,13 +33,12 @@ void UPropertiesConfigComponent::InitializeComponent()
 	Super::InitializeComponent();
 
 	AActor* Owner = GetOwner();
-	if (!IsValid(Owner))
+	if (!IsValid(Owner) || !Owner->HasAuthority())
 	{
 		return;
 	}
 
-	TArray<UPropertiesConfigComponent*> OtherConfigComponents =
-		UPropertiesConfigFunctionLibrary::FindOtherConfigComponentsOnActor(this, Owner);
+	TArray<UPropertiesConfigComponent*> OtherConfigComponents = UPropertiesConfigFunctionLibrary::FindOtherConfigComponentsOnActor(this, Owner);
 
 	if (!OtherConfigComponents.IsEmpty())
 	{
@@ -54,6 +54,7 @@ void UPropertiesConfigComponent::InitializeComponent()
 			{
 				UPropertiesConfigFunctionLibrary::AddPropertyConfigFromCollection(this, Collection, false);
 			}
+
 			Config->DestroyComponent();
 		}
 	}
@@ -270,7 +271,7 @@ void UPropertiesConfigComponent::ApplyConfigEntry(const FPropertyConfigEntry& Co
 	}
 }
 
-void UPropertiesConfigComponent::InitializeConfigToPropertiesComponent(bool overrideProperties)
+void UPropertiesConfigComponent::InitializeConfigToPropertiesComponent(bool bOverrideProperties)
 {
 	AActor* Owner = GetOwner();
 	if (!IsValid(Owner) || !Owner->HasAuthority())
@@ -278,40 +279,13 @@ void UPropertiesConfigComponent::InitializeConfigToPropertiesComponent(bool over
 		return;
 	}
 
-	// TODO: Replace UPropertiesComponent / setter names if your PropertiesSystem refactor uses different identifiers.
-	UPropertiesComponent* PropertiesComponent = Owner->FindComponentByClass<UPropertiesComponent>();
+	UPropertiesComponent* PropertiesComponent = UPropertiesFunctionLibrary::EnsureSinglePropertiesComponent(Owner, true);
 	if (!IsValid(PropertiesComponent))
 	{
 		return;
 	}
 
-	TArray<UActorComponent*> OwnerComponents;
-	Owner->GetComponents(OwnerComponents, false);
-
-	TArray<UPropertiesComponent*> PropertiesComponents;
-	for (UActorComponent* Component : OwnerComponents)
-	{
-		if (UPropertiesComponent* Existing = Cast<UPropertiesComponent>(Component))
-		{
-			PropertiesComponents.Add(Existing);
-		}
-	}
-
-	if (PropertiesComponents.Num() > 1)
-	{
-		for (int32 i = PropertiesComponents.Num() - 1; i > 0; --i)
-		{
-			PropertiesComponents[i]->DestroyComponent(false);
-		}
-	}
-
-	PropertiesComponent = Owner->FindComponentByClass<UPropertiesComponent>();
-	if (!IsValid(PropertiesComponent))
-	{
-		return;
-	}
-
-	if (!overrideProperties && PropertiesComponent->HasAnyVariables())
+	if (!bOverrideProperties && PropertiesComponent->HasAnyProperties())
 	{
 		return;
 	}

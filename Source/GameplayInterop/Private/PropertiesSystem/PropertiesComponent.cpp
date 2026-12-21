@@ -198,7 +198,7 @@ bool UPropertiesComponent::IsPropertyReadOnly(FName Name, EGameplayInteropDataTy
 	}
 }
 
-bool UPropertiesComponent::HasAnyVariables() const
+bool UPropertiesComponent::HasAnyProperties() const
 {
 	return !(
 		Properties_Bool.IsEmpty() && Properties_Byte.IsEmpty() && Properties_Integer.IsEmpty() &&
