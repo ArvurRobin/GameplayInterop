@@ -12,7 +12,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 #include "GameFramework/PlayerState.h"
 #include "Kismet/GameplayStatics.h"
 
-bool UGameplayInteropFunctionLibrary::CheckForCommunicationComponent(const AActor* Actor)
+bool UGameplayInteropFunctionLibrary::HasGameplayInteropComponent(const AActor* Actor)
 {
 	if (!IsValid(Actor))
 	{
@@ -22,7 +22,7 @@ bool UGameplayInteropFunctionLibrary::CheckForCommunicationComponent(const AActo
 	return IsValid(Actor->GetComponentByClass<UGameplayInteropComponent>());
 }
 
-UGameplayInteropComponent* UGameplayInteropFunctionLibrary::GetCommunicationComponent(const AActor* Actor)
+UGameplayInteropComponent* UGameplayInteropFunctionLibrary::GetGameplayInteropComponent(const AActor* Actor)
 {
 	if (!IsValid(Actor))
 	{
@@ -32,7 +32,7 @@ UGameplayInteropComponent* UGameplayInteropFunctionLibrary::GetCommunicationComp
 	return Actor->FindComponentByClass<UGameplayInteropComponent>();
 }
 
-bool UGameplayInteropFunctionLibrary::GetNameFromCommonCommand(const EGameplayInteropCommonActions Command, FName& Name)
+bool UGameplayInteropFunctionLibrary::GetCommonActionName(const EGameplayInteropCommonActions Command, FName& Name)
 {
 	switch (Command)
 	{
@@ -99,7 +99,7 @@ bool UGameplayInteropFunctionLibrary::GetNameFromCommonCommand(const EGameplayIn
 	}
 }
 
-bool UGameplayInteropFunctionLibrary::IsCommandNameKnownAsCommonCommand(const FName CommandName, EGameplayInteropCommonActions& Command)
+bool UGameplayInteropFunctionLibrary::GetCommonActionFromName(const FName CommandName, EGameplayInteropCommonActions& Command)
 {
 	Command = EGameplayInteropCommonActions::MAX;
 	if (CommandName.IsNone()) { return false; }
@@ -143,16 +143,107 @@ bool UGameplayInteropFunctionLibrary::IsCommandNameKnownAsCommonCommand(const FN
 	return false;
 }
 
-bool UGameplayInteropFunctionLibrary::SendAction(AActor* Target, UGameplayInteropComponent* Origin, FName Name, FPropertiesCollection Payload, bool Reliable, FString& Message)
+bool UGameplayInteropFunctionLibrary::SendAction(AActor* Target, AActor* ActionSource, FName ActionName, const FPropertiesCollection& Payload, bool bReliable, FString& Message)
 {
-	return false;
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target");
+		return false;
+	}
+
+	if (!IsValid(ActionSource))
+	{
+		Message = TEXT("Invalid ActionSource");
+		return false;
+	}
+
+	if (ActionName.IsNone())
+	{
+		Message = TEXT("Invalid Name");
+		return false;
+	}
+
+	FString HandleError;
+	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
+
+	if (IsValid(Handle))
+	{
+		if (bReliable)
+		{
+			Handle->SendActionReliable(Target, ActionSource, ActionName, Payload);
+		}
+		else
+		{
+			Handle->SendActionUnreliable(Target, ActionSource, ActionName, Payload);
+		}
+
+		Message = TEXT("Call successful!");
+		return true;
+	}
+	else
+	{
+		UGameplayInteropComponent* GameplayInteropComponent = GetGameplayInteropComponent(Target);
+
+		if (!IsValid(GameplayInteropComponent))
+		{
+			Message = HandleError;
+			return false;
+		}
+
+		GameplayInteropComponent->SendAction(ActionSource, ActionName, Payload);
+		Message = TEXT("Call successful! (But no Player Handle found...)");
+		return true;
+	}
 }
 
-bool UGameplayInteropFunctionLibrary::SendCommonAction(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Action, FPropertiesCollection Payload, bool Reliable, FString& Message)
+bool UGameplayInteropFunctionLibrary::SendCommonAction(AActor* Target, AActor* ActionSource, EGameplayInteropCommonActions Action, const FPropertiesCollection& Payload, bool bReliable, FString& Message)
 {
-	return false;
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target");
+		return false;
+	}
+
+	if (!IsValid(ActionSource))
+	{
+		Message = TEXT("Invalid ActionSource");
+		return false;
+	}
+
+	FString HandleError;
+	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
+
+	if (IsValid(Handle))
+	{
+		if (bReliable)
+		{
+			Handle->SendCommonActionReliable(Target, ActionSource, Action, Payload);
+		}
+		else
+		{
+			Handle->SendCommonActionUnreliable(Target, ActionSource, Action, Payload);
+		}
+
+		Message = TEXT("Call successful!");
+		return true;
+	}
+	else
+	{
+		UGameplayInteropComponent* GameplayInteropComponent = GetGameplayInteropComponent(Target);
+
+		if (!IsValid(GameplayInteropComponent))
+		{
+			Message = HandleError;
+			return false;
+		}
+
+		GameplayInteropComponent->SendCommonAction(ActionSource, Action, Payload);
+		Message = TEXT("Call successful! (But no Player Handle found...)");
+		return true;
+	}
 }
 
+/*
 bool UGameplayInteropFunctionLibrary::SendCommand(AActor* Target, UGameplayInteropComponent* Origin, FName Name, bool Reliable, FString& Message)
 {
 	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
@@ -166,283 +257,4 @@ bool UGameplayInteropFunctionLibrary::SendCommand(AActor* Target, UGameplayInter
 	Message = TEXT("Call successful! (But no Player Handle found...)");
 	return true;
 }
-
-bool UGameplayInteropFunctionLibrary::SendBool(AActor* Target, UGameplayInteropComponent* Origin, FName Name, bool Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendBoolReliable(Target, Origin, Name, Value); } else { Handle->SendBoolUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendBool(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendByte(AActor* Target, UGameplayInteropComponent* Origin, FName Name, uint8 Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendByteReliable(Target, Origin, Name, Value); } else { Handle->SendByteUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendByte(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendInteger(AActor* Target, UGameplayInteropComponent* Origin, FName Name, int32 Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendIntegerReliable(Target, Origin, Name, Value); } else { Handle->SendIntegerUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendInteger(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendFloat(AActor* Target, UGameplayInteropComponent* Origin, FName Name, double Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendFloatReliable(Target, Origin, Name, Value); } else { Handle->SendFloatUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendFloat(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendString(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FString& Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendStringReliable(Target, Origin, Name, Value); } else { Handle->SendStringUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendString(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendVector(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FVector& Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendVectorReliable(Target, Origin, Name, Value); } else { Handle->SendVectorUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendVector(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendRotator(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FRotator& Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendRotatorReliable(Target, Origin, Name, Value); } else { Handle->SendRotatorUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendRotator(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendTransform(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FTransform& Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendTransformReliable(Target, Origin, Name, Value); } else { Handle->SendTransformUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendTransform(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendLinearColor(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FLinearColor& Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendLinearColorReliable(Target, Origin, Name, Value); } else { Handle->SendLinearColorUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendLinearColor(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendActorObjectReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, AActor* Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendActorObjectReferenceReliable(Target, Origin, Name, Value); } else { Handle->SendActorObjectReferenceUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendActorObjectReference(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendActorClassReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, TSubclassOf<AActor> Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendActorClassReferenceReliable(Target, Origin, Name, Value); } else { Handle->SendActorClassReferenceUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendActorClassReference(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendObjectReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, UObject* Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendObjectReferenceReliable(Target, Origin, Name, Value); } else { Handle->SendObjectReferenceUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendObjectReference(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendObjectClassReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, TSubclassOf<UObject> Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendObjectClassReferenceReliable(Target, Origin, Name, Value); } else { Handle->SendObjectClassReferenceUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendObjectClassReference(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendActorComponentObjectReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, UActorComponent* Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendActorComponentObjectReferenceReliable(Target, Origin, Name, Value); } else { Handle->SendActorComponentObjectReferenceUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendActorComponentObjectReference(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendActorComponentClassReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, TSubclassOf<UActorComponent> Value, bool Reliable, FString& Message)
-{
-	if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; }
-	if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; }
-	FString HandleError;
-	AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError);
-	if (IsValid(Handle)) { if (Reliable) { Handle->SendActorComponentClassReferenceReliable(Target, Origin, Name, Value); } else { Handle->SendActorComponentClassReferenceUnreliable(Target, Origin, Name, Value); } Message = TEXT("Call successful!"); return true; }
-	UGameplayInteropComponent* Comp = GetCommunicationComponent(Target);
-	if (!IsValid(Comp)) { Message = HandleError; return false; }
-	Comp->SendActorComponentClassReference(Origin, Name, Value);
-	Message = TEXT("Call successful! (But no Player Handle found...)");
-	return true;
-}
-
-bool UGameplayInteropFunctionLibrary::SendBoolArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<bool>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendBoolArrayReliable(Target, Origin, Name, Values); } else { Handle->SendBoolArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendBoolArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendByteArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<uint8>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendByteArrayReliable(Target, Origin, Name, Values); } else { Handle->SendByteArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendByteArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendIntegerArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<int32>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendIntegerArrayReliable(Target, Origin, Name, Values); } else { Handle->SendIntegerArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendIntegerArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendInteger64Array(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<int64>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendInteger64ArrayReliable(Target, Origin, Name, Values); } else { Handle->SendInteger64ArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendInteger64Array(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendFloatArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<double>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendFloatArrayReliable(Target, Origin, Name, Values); } else { Handle->SendFloatArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendFloatArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendStringArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FString>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendStringArrayReliable(Target, Origin, Name, Values); } else { Handle->SendStringArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendStringArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendVectorArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FVector>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendVectorArrayReliable(Target, Origin, Name, Values); } else { Handle->SendVectorArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendVectorArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendRotatorArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FRotator>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendRotatorArrayReliable(Target, Origin, Name, Values); } else { Handle->SendRotatorArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendRotatorArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendTransformArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FTransform>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendTransformArrayReliable(Target, Origin, Name, Values); } else { Handle->SendTransformArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendTransformArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendVector2DArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FVector2D>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendVector2DArrayReliable(Target, Origin, Name, Values); } else { Handle->SendVector2DArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendVector2DArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendLinearColorArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FLinearColor>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendLinearColorArrayReliable(Target, Origin, Name, Values); } else { Handle->SendLinearColorArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendLinearColorArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendActorObjectReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<AActor*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendActorObjectReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendActorObjectReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendActorObjectReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendActorClassReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<TSubclassOf<AActor>>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendActorClassReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendActorClassReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendActorClassReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendObjectReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UObject*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendObjectReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendObjectReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendObjectReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendObjectClassReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<TSubclassOf<UObject>>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendObjectClassReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendObjectClassReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendObjectClassReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendActorComponentObjectReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UActorComponent*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendActorComponentObjectReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendActorComponentObjectReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendActorComponentObjectReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendActorComponentClassReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<TSubclassOf<UActorComponent>>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendActorComponentClassReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendActorComponentClassReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendActorComponentClassReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendTexture2DReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UTexture2D*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendTexture2DReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendTexture2DReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendTexture2DReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendMaterialReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UMaterialInterface*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendMaterialReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendMaterialReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendMaterialReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendStaticMeshReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UStaticMesh*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendStaticMeshReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendStaticMeshReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendStaticMeshReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendSkeletalMeshReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<USkeletalMesh*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendSkeletalMeshReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendSkeletalMeshReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendSkeletalMeshReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendSoundReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<USoundBase*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendSoundReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendSoundReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendSoundReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-bool UGameplayInteropFunctionLibrary::SendNiagaraSystemReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UNiagaraSystem*>& Values, bool Reliable, FString& Message) { if (!IsValid(Target)) { Message = TEXT("Invalid Target"); return false; } if (Name.IsNone()) { Message = TEXT("Invalid Name"); return false; } FString HandleError; AGameplayInteropPlayerHandle* Handle = UGameplayInteropGeneralFunctionLibrary::FindPlayerHandle(Target, HandleError); if (IsValid(Handle)) { if (Reliable) { Handle->SendNiagaraSystemReferenceArrayReliable(Target, Origin, Name, Values); } else { Handle->SendNiagaraSystemReferenceArrayUnreliable(Target, Origin, Name, Values); } Message = TEXT("Call successful!"); return true; } UGameplayInteropComponent* Comp = GetCommunicationComponent(Target); if (!IsValid(Comp)) { Message = HandleError; return false; } Comp->SendNiagaraSystemReferenceArray(Origin, Name, Values); Message = TEXT("Call successful! (But no Player Handle found...)"); return true; }
-
-bool UGameplayInteropFunctionLibrary::SendCommonCommand(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Command, bool Reliable, FString& Message)
-{
-	FName CommandName;
-	if (!GetNameFromCommonCommand(Command, CommandName)) { Message = TEXT("Unknown Common Command"); return false; }
-	return SendCommand(Target, Origin, CommandName, Reliable, Message);
-}
-
-/*
-
-bool UGameplayInteropFunctionLibrary::SendCommonFloat(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsFloat Data, double Value, bool Reliable, FString& Message)
-{
-	FName DataName;
-	if (!GetNameFromCommonDataFloat(Data, DataName)) { Message = TEXT("Unknown Common Float Data"); return false; }
-	return SendFloat(Target, Origin, DataName, Value, Reliable, Message);
-}
-
-bool UGameplayInteropFunctionLibrary::SendCommonString(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsString Data, FString Value, bool Reliable, FString& Message)
-{
-	FName DataName;
-	if (!GetNameFromCommonDataString(Data, DataName)) { Message = TEXT("Unknown Common String Data"); return false; }
-	return SendString(Target, Origin, DataName, Value, Reliable, Message);
-}
-
-bool UGameplayInteropFunctionLibrary::SendCommonVector(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataVector Data, FVector Value, bool Reliable, FString& Message)
-{
-	FName DataName;
-	if (!GetNameFromCommonDataVector(Data, DataName)) { Message = TEXT("Unknown Common Vector Data"); return false; }
-	return SendVector(Target, Origin, DataName, Value, Reliable, Message);
-}
-
-bool UGameplayInteropFunctionLibrary::SendCommonTransform(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataTransform Data, FTransform Value, bool Reliable, FString& Message)
-{
-	FName DataName;
-	if (!GetNameFromCommonDataTransform(Data, DataName)) { Message = TEXT("Unknown Common Transform Data"); return false; }
-	return SendTransform(Target, Origin, DataName, Value, Reliable, Message);
-}
-
-bool UGameplayInteropFunctionLibrary::SendCommonActorObjectReference(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataActorObjectReference Data, AActor* Value, bool Reliable, FString& Message)
-{
-	FName DataName;
-	if (!GetNameFromCommonDataActorObjectReference(Data, DataName)) { Message = TEXT("Unknown Common Actor Object Reference Data"); return false; }
-	return SendActorObjectReference(Target, Origin, DataName, Value, Reliable, Message);
-}
-
 */

@@ -11,7 +11,7 @@ Copyright © 2027 Arvur GmbH / Robin Hasenbach.
 #include "GameFramework/PlayerState.h"
 #include "Kismet/GameplayStatics.h"
 
-bool UPropertiesFunctionLibrary::CheckForPropertiesComponent(const AActor* Actor)
+bool UPropertiesFunctionLibrary::HasPropertiesComponent(const AActor* Actor)
 {
 	if (!IsValid(Actor))
 	{

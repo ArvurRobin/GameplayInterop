@@ -59,7 +59,7 @@ public:
 	#pragma endregion
 
 	UFUNCTION()
-	bool ValidateCommunicationCall(AActor* Target, FName Name, AActor* Origin);
+	bool ValidateActionCall(AActor* Target, FName Name, AActor* Origin);
 
 	UFUNCTION()
 	FInteropCommunicationMapping RemapCommunicationCall(AActor* Target, FName Name, AActor* Origin);
@@ -370,156 +370,10 @@ public:
 
 	#pragma endregion
 
-	#pragma region Communication - Send
+	#pragma region Actions - Send
 
 	UFUNCTION()
-	void ProcessSendCommand(AActor* Target, FName Name, AActor* Origin);
-
-	#pragma region Single Variable Parameters
-
-	UFUNCTION()
-	void ProcessSendBool(AActor* Target, FName Name, AActor* Origin, bool Value);
-
-	UFUNCTION()
-	void ProcessSendByte(AActor* Target, FName Name, AActor* Origin, uint8 Value);
-
-	UFUNCTION()
-	void ProcessSendInteger(AActor* Target, FName Name, AActor* Origin, int32 Value);
-
-	UFUNCTION()
-	void ProcessSendInteger64(AActor* Target, FName Name, AActor* Origin, int64 Value);
-
-	UFUNCTION()
-	void ProcessSendFloat(AActor* Target, FName Name, AActor* Origin, double Value);
-
-	UFUNCTION()
-	void ProcessSendString(AActor* Target, FName Name, AActor* Origin, const FString& Value);
-
-	UFUNCTION()
-	void ProcessSendVector(AActor* Target, FName Name, AActor* Origin, FVector Value);
-
-	UFUNCTION()
-	void ProcessSendRotator(AActor* Target, FName Name, AActor* Origin, FRotator Value);
-
-	UFUNCTION()
-	void ProcessSendTransform(AActor* Target, FName Name, AActor* Origin, FTransform Value);
-
-	UFUNCTION()
-	void ProcessSendVector2D(AActor* Target, FName Name, AActor* Origin, FVector2D Value);
-
-	UFUNCTION()
-	void ProcessSendLinearColor(AActor* Target, FName Name, AActor* Origin, FLinearColor Value);
-
-	UFUNCTION()
-	void ProcessSendActorObjectReference(AActor* Target, FName Name, AActor* Origin, AActor* Value);
-
-	UFUNCTION()
-	void ProcessSendActorClassReference(AActor* Target, FName Name, AActor* Origin, TSubclassOf<AActor> Value);
-
-	UFUNCTION()
-	void ProcessSendObjectReference(AActor* Target, FName Name, AActor* Origin, UObject* Value);
-
-	UFUNCTION()
-	void ProcessSendObjectClassReference(AActor* Target, FName Name, AActor* Origin, TSubclassOf<UObject> Value);
-
-	UFUNCTION()
-	void ProcessSendActorComponentObjectReference(AActor* Target, FName Name, AActor* Origin, UActorComponent* Value);
-
-	UFUNCTION()
-	void ProcessSendActorComponentClassReference(AActor* Target, FName Name, AActor* Origin, TSubclassOf<UActorComponent> Value);
-
-	UFUNCTION()
-	void ProcessSendTexture2DReference(AActor* Target, FName Name, AActor* Origin, UTexture2D* Value);
-
-	UFUNCTION()
-	void ProcessSendMaterialReference(AActor* Target, FName Name, AActor* Origin, UMaterialInterface* Value);
-
-	UFUNCTION()
-	void ProcessSendStaticMeshReference(AActor* Target, FName Name, AActor* Origin, UStaticMesh* Value);
-
-	UFUNCTION()
-	void ProcessSendSkeletalMeshReference(AActor* Target, FName Name, AActor* Origin, USkeletalMesh* Value);
-
-	UFUNCTION()
-	void ProcessSendSoundReference(AActor* Target, FName Name, AActor* Origin, USoundBase* Value);
-
-	UFUNCTION()
-	void ProcessSendNiagaraSystemReference(AActor* Target, FName Name, AActor* Origin, UNiagaraSystem* Value);
-
-	#pragma endregion
-
-	#pragma region Array Variable Parameters
-
-	UFUNCTION()
-	void ProcessSendBoolArray(AActor* Target, FName Name, AActor* Origin, const TArray<bool>& Values);
-
-	UFUNCTION()
-	void ProcessSendByteArray(AActor* Target, FName Name, AActor* Origin, const TArray<uint8>& Values);
-
-	UFUNCTION()
-	void ProcessSendIntegerArray(AActor* Target, FName Name, AActor* Origin, const TArray<int32>& Values);
-
-	UFUNCTION()
-	void ProcessSendInteger64Array(AActor* Target, FName Name, AActor* Origin, const TArray<int64>& Values);
-
-	UFUNCTION()
-	void ProcessSendFloatArray(AActor* Target, FName Name, AActor* Origin, const TArray<double>& Values);
-
-	UFUNCTION()
-	void ProcessSendStringArray(AActor* Target, FName Name, AActor* Origin, const TArray<FString>& Values);
-
-	UFUNCTION()
-	void ProcessSendVectorArray(AActor* Target, FName Name, AActor* Origin, const TArray<FVector>& Values);
-
-	UFUNCTION()
-	void ProcessSendRotatorArray(AActor* Target, FName Name, AActor* Origin, const TArray<FRotator>& Values);
-
-	UFUNCTION()
-	void ProcessSendTransformArray(AActor* Target, FName Name, AActor* Origin, const TArray<FTransform>& Values);
-
-	UFUNCTION()
-	void ProcessSendVector2DArray(AActor* Target, FName Name, AActor* Origin, const TArray<FVector2D>& Values);
-
-	UFUNCTION()
-	void ProcessSendLinearColorArray(AActor* Target, FName Name, AActor* Origin, const TArray<FLinearColor>& Values);
-
-	UFUNCTION()
-	void ProcessSendActorObjectReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<AActor*>& Values);
-
-	UFUNCTION()
-	void ProcessSendActorClassReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<TSubclassOf<AActor>>& Values);
-
-	UFUNCTION()
-	void ProcessSendObjectReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<UObject*>& Values);
-
-	UFUNCTION()
-	void ProcessSendObjectClassReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<TSubclassOf<UObject>>& Values);
-
-	UFUNCTION()
-	void ProcessSendActorComponentObjectReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<UActorComponent*>& Values);
-
-	UFUNCTION()
-	void ProcessSendActorComponentClassReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<TSubclassOf<UActorComponent>>& Values);
-
-	UFUNCTION()
-	void ProcessSendTexture2DReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<UTexture2D*>& Values);
-
-	UFUNCTION()
-	void ProcessSendMaterialReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<UMaterialInterface*>& Values);
-
-	UFUNCTION()
-	void ProcessSendStaticMeshReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<UStaticMesh*>& Values);
-
-	UFUNCTION()
-	void ProcessSendSkeletalMeshReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<USkeletalMesh*>& Values);
-
-	UFUNCTION()
-	void ProcessSendSoundReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<USoundBase*>& Values);
-
-	UFUNCTION()
-	void ProcessSendNiagaraSystemReferenceArray(AActor* Target, FName Name, AActor* Origin, const TArray<UNiagaraSystem*>& Values);
-
-	#pragma endregion
+	void ProcessActionDelivery(AActor* Target, FName ActionName, AActor* Origin, const FPropertiesCollection& Payload);
 
 	#pragma endregion
 
@@ -527,9 +381,6 @@ public:
 protected:
 
 	UFUNCTION()
-	void ProcessSendCommunication(UGameplayInteropComponent* TargetComponent, FName Name, UGameplayInteropComponent* OriginComponent, TEnumAsByte<EGameplayInteropCommunicationType> Type);
-
-	UFUNCTION()
-	void AddPropertiesComponentToActorIfMissing(AActor* Target);
+	void EnsurePropertiesComponent(AActor* Target);
 
 };

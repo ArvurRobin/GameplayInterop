@@ -30,181 +30,34 @@ public:
 	#pragma region Component Helpers
 
 	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Component")
-	static bool CheckForCommunicationComponent(const AActor* Actor);
+	static bool HasGameplayInteropComponent(const AActor* Actor);
 
 	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Component")
-	static UGameplayInteropComponent* GetCommunicationComponent(const AActor* Actor);
+	static UGameplayInteropComponent* GetGameplayInteropComponent(const AActor* Actor);
 
 	#pragma endregion
 
-	#pragma region Common Commands & Data Names
+	#pragma region Common Actions Helpers
 
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Commands")
-	static bool GetNameFromCommonCommand(const EGameplayInteropCommonActions Command, FName& Name);
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions")
+	static bool GetCommonActionName(const EGameplayInteropCommonActions CommonAction, FName& Name);
 
-	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Common Commands")
-	static bool IsCommandNameKnownAsCommonCommand(const FName CommandName, EGameplayInteropCommonActions& Command);
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions")
+	static bool GetCommonActionFromName(const FName ActionName, EGameplayInteropCommonActions& CommonAction);
 
 	#pragma endregion
 
 	#pragma region Send Action
 
 	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Actions|Send")
-	static bool SendAction(AActor* Target, UGameplayInteropComponent* Origin, FName Name, FPropertiesCollection Payload, bool Reliable, FString& Message);
+	static bool SendAction(AActor* Target, AActor* ActionSource, FName ActionName, const FPropertiesCollection& Payload, bool bReliable, FString& Message);
 
 	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Actions|Send")
-	static bool SendCommonAction(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Action, FPropertiesCollection Payload, bool Reliable, FString& Message);
+	static bool SendCommonAction(AActor* Target, AActor* ActionSource, EGameplayInteropCommonActions Action, const FPropertiesCollection& Payload, bool bReliable, FString& Message);
 
 	#pragma endregion
 
-	#pragma region Send (Command & Single)
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send")
-	static bool SendCommand(AActor* Target, UGameplayInteropComponent* Origin, FName Name, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendBool(AActor* Target, UGameplayInteropComponent* Origin, FName Name, bool Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendByte(AActor* Target, UGameplayInteropComponent* Origin, FName Name, uint8 Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendInteger(AActor* Target, UGameplayInteropComponent* Origin, FName Name, int32 Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendFloat(AActor* Target, UGameplayInteropComponent* Origin, FName Name, double Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendString(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FString& Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendVector(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FVector& Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendRotator(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FRotator& Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendTransform(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FTransform& Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendLinearColor(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const FLinearColor& Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendActorObjectReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, AActor* Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendActorClassReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, TSubclassOf<AActor> Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendObjectReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, UObject* Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendObjectClassReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, TSubclassOf<UObject> Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendActorComponentObjectReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, UActorComponent* Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Single")
-	static bool SendActorComponentClassReference(AActor* Target, UGameplayInteropComponent* Origin, FName Name, TSubclassOf<UActorComponent> Value, bool Reliable, FString& Message);
+	#pragma region Payload
 
 	#pragma endregion
-
-	#pragma region Send (Arrays)
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendBoolArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<bool>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendByteArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<uint8>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendIntegerArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<int32>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendInteger64Array(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<int64>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendFloatArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<double>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendStringArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FString>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendVectorArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FVector>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendRotatorArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FRotator>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendTransformArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FTransform>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendVector2DArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FVector2D>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendLinearColorArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<FLinearColor>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendActorObjectReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<AActor*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendActorClassReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<TSubclassOf<AActor>>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendObjectReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UObject*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendObjectClassReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<TSubclassOf<UObject>>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendActorComponentObjectReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UActorComponent*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendActorComponentClassReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<TSubclassOf<UActorComponent>>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendTexture2DReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UTexture2D*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendMaterialReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UMaterialInterface*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendStaticMeshReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UStaticMesh*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendSkeletalMeshReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<USkeletalMesh*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendSoundReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<USoundBase*>& Values, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Arrays")
-	static bool SendNiagaraSystemReferenceArray(AActor* Target, UGameplayInteropComponent* Origin, FName Name, const TArray<UNiagaraSystem*>& Values, bool Reliable, FString& Message);
-
-	#pragma endregion
-
-	#pragma region Send (Common)
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
-	static bool SendCommonCommand(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActions Command, bool Reliable, FString& Message);
-
-	/*
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
-	static bool SendCommonFloat(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsFloat Data, double Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
-	static bool SendCommonString(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonActionsString Data, FString Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
-	static bool SendCommonVector(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataVector Data, FVector Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
-	static bool SendCommonTransform(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataTransform Data, FTransform Value, bool Reliable, FString& Message);
-
-	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Send|Common")
-	static bool SendCommonActorObjectReference(AActor* Target, UGameplayInteropComponent* Origin, EGameplayInteropCommonDataActorObjectReference Data, AActor* Value, bool Reliable, FString& Message);
-	*/
-
-	#pragma endregion
-
-	static 
 };

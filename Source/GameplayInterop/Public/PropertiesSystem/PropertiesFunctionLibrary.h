@@ -29,7 +29,7 @@ public:
 	#pragma region Component Helpers
 
 	UFUNCTION(BlueprintPure, Category = "Properties|Component")
-	static bool CheckForPropertiesComponent(const AActor* Actor);
+	static bool HasPropertiesComponent(const AActor* Actor);
 
 	UFUNCTION(BlueprintPure, Category = "Properties|Component")
 	static UPropertiesComponent* GetPropertiesComponent(const AActor* Actor);
