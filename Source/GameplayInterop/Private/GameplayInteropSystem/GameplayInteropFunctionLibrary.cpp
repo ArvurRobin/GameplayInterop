@@ -252,6 +252,255 @@ bool UGameplayInteropFunctionLibrary::SendCommonAction(AActor* Target, AActor* A
 	}
 }
 
+FPropertiesCollection UGameplayInteropFunctionLibrary::MakeCommonActionPayload_Damage(double Amount)
+{
+	FPropertiesCollection OutCollection = FPropertiesCollection();
+	OutCollection.Floats.Add(FProperty_Float(FName("Amount"), Amount));
+
+	return OutCollection;
+}
+
+void UGameplayInteropFunctionLibrary::BreakCommonActionPayload_Damage(const FPropertiesCollection& Payload, bool& Success, double& Amount)
+{
+	Success = false;
+	Amount = 0.0;
+
+	const FProperty_Float* Property = Payload.Floats.FindByPredicate
+	(
+		[](const FProperty_Float& Entry)
+		{
+			return Entry.Name == FName("Amount") && !Entry.IsArray;
+		}
+	);
+
+	if (!Property || Property->Values.IsEmpty())
+	{
+		Success = false;
+		return;
+	}
+
+	Amount = Property->Values[0];
+	Success = true;
+}
+
+FPropertiesCollection UGameplayInteropFunctionLibrary::MakeCommonActionPayload_Heal(double Amount)
+{
+	FPropertiesCollection OutCollection = FPropertiesCollection();
+	OutCollection.Floats.Add(FProperty_Float(FName("Amount"), Amount));
+
+	return OutCollection;
+}
+
+void UGameplayInteropFunctionLibrary::BreakCommonActionPayload_Heal(const FPropertiesCollection& Payload, bool& Success, double& Amount)
+{
+	Success = false;
+	Amount = 0.0;
+
+	const FProperty_Float* Property = Payload.Floats.FindByPredicate
+	(
+		[](const FProperty_Float& Entry)
+		{
+			return Entry.Name == FName("Amount") && !Entry.IsArray;
+		}
+	);
+
+	if (!Property || Property->Values.IsEmpty())
+	{
+		Success = false;
+		return;
+	}
+
+	Amount = Property->Values[0];
+	Success = true;
+}
+
+FPropertiesCollection UGameplayInteropFunctionLibrary::MakeCommonActionPayload_Repair(double Amount)
+{
+	FPropertiesCollection OutCollection = FPropertiesCollection();
+	OutCollection.Floats.Add(FProperty_Float(FName("Amount"), Amount));
+
+	return OutCollection;
+}
+
+void UGameplayInteropFunctionLibrary::BreakCommonActionPayload_Repair(const FPropertiesCollection& Payload, bool& Success, double& Amount)
+{
+	Success = false;
+	Amount = 0.0;
+
+	const FProperty_Float* Property = Payload.Floats.FindByPredicate
+	(
+		[](const FProperty_Float& Entry)
+		{
+			return Entry.Name == FName("Amount") && !Entry.IsArray;
+		}
+	);
+
+	if (!Property || Property->Values.IsEmpty())
+	{
+		Success = false;
+		return;
+	}
+
+	Amount = Property->Values[0];
+	Success = true;
+}
+
+FPropertiesCollection UGameplayInteropFunctionLibrary::MakeCommonActionPayload_SetHoldingStyle(const FString& HoldingStyle)
+{
+	FPropertiesCollection OutCollection = FPropertiesCollection();
+	OutCollection.Strings.Add(FProperty_String(FName("HoldingStyle"), HoldingStyle));
+
+	return OutCollection;
+}
+
+void UGameplayInteropFunctionLibrary::BreakCommonActionPayload_SetHoldingStyle(const FPropertiesCollection& Payload, bool& Success, FString& HoldingStyle)
+{
+	Success = false;
+	HoldingStyle = FString();
+
+	const FProperty_String* Property = Payload.Strings.FindByPredicate
+	(
+		[](const FProperty_String& Entry)
+		{
+			return Entry.Name == FName("HoldingStyle") && !Entry.IsArray;
+		}
+	);
+
+	if (!Property || Property->Values.IsEmpty())
+	{
+		Success = false;
+		return;
+	}
+
+	HoldingStyle = Property->Values[0];
+	Success = true;
+}
+
+FPropertiesCollection UGameplayInteropFunctionLibrary::MakeCommonActionPayload_SetTargetLocation(const FVector& Location)
+{
+	FPropertiesCollection OutCollection = FPropertiesCollection();
+	OutCollection.Vectors.Add(FProperty_Vector(FName("Location"), Location));
+
+	return OutCollection;
+}
+
+void UGameplayInteropFunctionLibrary::BreakCommonActionPayload_SetTargetLocation(const FPropertiesCollection& Payload, bool& Success, FVector& Location)
+{
+	Success = false;
+	Location = FVector::ZeroVector;
+
+	const FProperty_Vector* Property = Payload.Vectors.FindByPredicate
+	(
+		[](const FProperty_Vector& Entry)
+		{
+			return Entry.Name == FName("Location") && !Entry.IsArray;
+		}
+	);
+
+	if (!Property || Property->Values.IsEmpty())
+	{
+		Success = false;
+		return;
+	}
+
+	Location = Property->Values[0];
+	Success = true;
+}
+
+FPropertiesCollection UGameplayInteropFunctionLibrary::MakeCommonActionPayload_SetOriginLocation(const FVector& Location)
+{
+	FPropertiesCollection OutCollection = FPropertiesCollection();
+	OutCollection.Vectors.Add(FProperty_Vector(FName("Location"), Location));
+
+	return OutCollection;
+}
+
+void UGameplayInteropFunctionLibrary::BreakCommonActionPayload_SetOriginLocation(const FPropertiesCollection& Payload, bool& Success, FVector& Location)
+{
+	Success = false;
+	Location = FVector::ZeroVector;
+
+	const FProperty_Vector* Property = Payload.Vectors.FindByPredicate
+	(
+		[](const FProperty_Vector& Entry)
+		{
+			return Entry.Name == FName("Location") && !Entry.IsArray;
+		}
+	);
+
+	if (!Property || Property->Values.IsEmpty())
+	{
+		Success = false;
+		return;
+	}
+
+	Location = Property->Values[0];
+	Success = true;
+}
+
+FPropertiesCollection& UGameplayInteropFunctionLibrary::AddPayloadBool(FPropertiesCollection& Payload, FName Name, bool Value)
+{
+	const int32 Index = Payload.Bools.IndexOfByPredicate
+	(
+		[Name](const FProperty_Bool& Entry)
+		{
+			return Entry.Name == Name;
+		}
+	);
+
+	if (Index == INDEX_NONE)
+	{
+		Payload.Bools.Add(FProperty_Bool(Name, Value));
+		return Payload;
+	}
+
+	if (Payload.Bools[Index].IsArray)
+	{
+		Payload.Bools.RemoveAt(Index);
+		Payload.Bools.Add(FProperty_Bool(Name, Value));
+		return Payload;
+	}
+
+	if (Payload.Bools[Index].Values.IsEmpty())
+	{
+		Payload.Bools[Index].Values.Add(Value);
+	}
+	else
+	{
+		Payload.Bools[Index].Values[0] = Value;
+	}
+
+	return Payload;
+}
+
+FPropertiesCollection& UGameplayInteropFunctionLibrary::AddPayloadBoolArray(FPropertiesCollection& Payload, FName Name, TArray<bool> Values)
+{
+	const int32 Index = Payload.Bools.IndexOfByPredicate
+	(
+		[Name](const FProperty_Bool& Entry)
+		{
+			return Entry.Name == Name;
+		}
+	);
+
+	if (Index == INDEX_NONE)
+	{
+		Payload.Bools.Add(FProperty_Bool(Name, Values));
+		return Payload;
+	}
+
+	if (!Payload.Bools[Index].IsArray)
+	{
+		Payload.Bools.RemoveAt(Index);
+		Payload.Bools.Add(FProperty_Bool(Name, Values));
+		return Payload;
+	}
+
+	Payload.Bools[Index].Values = Values;
+
+	return Payload;
+}
+
 /*
 bool UGameplayInteropFunctionLibrary::SendCommand(AActor* Target, UGameplayInteropComponent* Origin, FName Name, bool Reliable, FString& Message)
 {

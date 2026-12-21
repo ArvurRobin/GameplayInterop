@@ -66,7 +66,54 @@ public:
 
 	#pragma endregion
 
+	#pragma region Common Action Payload
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Make Common Action Payload - Damage"))
+	static FPropertiesCollection MakeCommonActionPayload_Damage(UPARAM(DisplayName = "Damage Amount") double Amount);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Break Common Action Payload - Damage"))
+	static void BreakCommonActionPayload_Damage(const FPropertiesCollection& Payload, UPARAM(DisplayName = "Success") bool& Success, UPARAM(DisplayName = "Damage Amount") double& Amount);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Make Common Action Payload - Heal"))
+	static FPropertiesCollection MakeCommonActionPayload_Heal(UPARAM(DisplayName = "Heal Amount") double Amount);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Break Common Action Payload - Heal"))
+	static void BreakCommonActionPayload_Heal(const FPropertiesCollection& Payload, UPARAM(DisplayName = "Success") bool& Success, UPARAM(DisplayName = "Heal Amount") double& Amount);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Make Common Action Payload - Repair"))
+	static FPropertiesCollection MakeCommonActionPayload_Repair(UPARAM(DisplayName = "Repair Amount") double Amount);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Break Common Action Payload - Repair"))
+	static void BreakCommonActionPayload_Repair(const FPropertiesCollection& Payload, UPARAM(DisplayName = "Success") bool& Success, UPARAM(DisplayName = "Repair Amount") double& Amount);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Make Common Action Payload - Set Holding Style"))
+	static FPropertiesCollection MakeCommonActionPayload_SetHoldingStyle(UPARAM(DisplayName = "Holding Style") const FString& HoldingStyle);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Break Common Action Payload - Set Holding Style"))
+	static void BreakCommonActionPayload_SetHoldingStyle(const FPropertiesCollection& Payload, UPARAM(DisplayName = "Success") bool& Success, UPARAM(DisplayName = "Holding Style") FString& HoldingStyle);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Make Common Action Payload - Set Target Location"))
+	static FPropertiesCollection MakeCommonActionPayload_SetTargetLocation(UPARAM(DisplayName = "Target Location") const FVector& Location);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Break Common Action Payload - Set Target Location"))
+	static void BreakCommonActionPayload_SetTargetLocation(const FPropertiesCollection& Payload, UPARAM(DisplayName = "Success") bool& Success, UPARAM(DisplayName = "Target Location") FVector& Location);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Make Common Action Payload - Set Origin Location"))
+	static FPropertiesCollection MakeCommonActionPayload_SetOriginLocation(UPARAM(DisplayName = "Origin Location") const FVector& Location);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Common Actions|Payload", meta = (DisplayName = "Break Common Action Payload - Set Origin Location"))
+	static void BreakCommonActionPayload_SetOriginLocation(const FPropertiesCollection& Payload, UPARAM(DisplayName = "Success") bool& Success, UPARAM(DisplayName = "Origin Location") FVector& Location);
+
+
+	#pragma endregion
+
 	#pragma region Payload
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Payload")
+	static FPropertiesCollection& AddPayloadBool(UPARAM(ref) FPropertiesCollection& Payload, FName Name, bool Value);
+
+	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Payload")
+	static FPropertiesCollection& AddPayloadBoolArray(UPARAM(ref) FPropertiesCollection& Payload, FName Name, TArray<bool> Values);
 
 	#pragma endregion
 };
