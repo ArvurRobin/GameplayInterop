@@ -1,6 +1,15 @@
-/*
-Copyright © 2027 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		PropertiesConfigStructs.h
+//
+//	DESCRIPTION:
+//	Contains data structures defining Property Configurations,
+//	including their values, metadata, and configuration options.
+//=============================================================================
 
 #pragma once
 

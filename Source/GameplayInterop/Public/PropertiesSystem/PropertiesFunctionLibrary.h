@@ -1,6 +1,15 @@
-/*
-Copyright © 2025-2026 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		PropertiesFunctionLibrary.h
+//
+//	DESCRIPTION:
+//	Function Library providing utility functions for creating, retrieving,
+//	modifying, and managing Actor Properties.
+//=============================================================================
 
 #pragma once
 

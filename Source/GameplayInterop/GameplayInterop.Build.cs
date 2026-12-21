@@ -1,4 +1,15 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInterop.Build.cs
+//
+//	DESCRIPTION:
+//	Defines the GameplayInterop module's build configuration,
+//	including its dependencies and compilation settings.
+//=============================================================================
 
 using UnrealBuildTool;
 

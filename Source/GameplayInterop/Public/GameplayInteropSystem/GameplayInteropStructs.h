@@ -1,6 +1,14 @@
-/*
-Copyright © 2027 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInteropStructs.h
+//
+//	DESCRIPTION:
+//	Contains shared data structures used throughout the GameplayInterop Plugin.
+//=============================================================================
 
 #pragma once
 

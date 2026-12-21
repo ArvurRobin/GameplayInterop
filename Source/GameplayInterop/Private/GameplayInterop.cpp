@@ -1,5 +1,15 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
-// Use of this file is governed by the Unreal Engine End User License Agreement in LICENSE.txt (https://www.unrealengine.com/eula), unless a custom license from Epic governs your use.
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInterop.cpp
+//
+//	DESCRIPTION:
+//	Implements the GameplayInterop module, including its startup and
+//	shutdown initialization routines.
+//=============================================================================
 
 #include "GameplayInterop.h"
 

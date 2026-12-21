@@ -1,6 +1,15 @@
-/*
-Copyright © 2027 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInteropSubsystem.cpp
+//
+//	DESCRIPTION:
+//	Implements the GameplayInterop Subsystem and its integration with
+//	the Unreal Engine lifecycle.
+//=============================================================================
 
 #include "GameplayInteropSubsystem.h"
 

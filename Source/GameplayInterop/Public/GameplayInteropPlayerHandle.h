@@ -1,6 +1,15 @@
-/*
-Copyright © 2025 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInteropPlayerHandle.h
+//
+//	DESCRIPTION:
+//	Defines the Player Handle used to route GameplayInterop requests
+//	through a Player-controlled network connection.
+//=============================================================================
 
 #pragma once
 

@@ -1,6 +1,15 @@
-/*
-Copyright © 2027 Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		PropertiesComponent.h
+//
+//	DESCRIPTION:
+//	Component providing Actors with runtime Properties,
+//	allowing Property values to be stored, retrieved, modified, and replicated.
+//=============================================================================
 
 #pragma once
 

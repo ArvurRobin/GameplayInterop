@@ -1,6 +1,15 @@
-/*
-Copyright © 2027 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		PropertiesConfigFunctionLibrary.h
+//
+//	DESCRIPTION:
+//	Function Library providing utility functions for creating, configuring,
+//	retrieving, and managing Property Configurations.
+//=============================================================================
 
 #pragma once
 

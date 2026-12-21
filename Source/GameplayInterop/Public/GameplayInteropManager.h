@@ -1,6 +1,15 @@
-/*
-Copyright © 2027 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInteropManager.h
+//
+//	DESCRIPTION:
+//	Defines the GameplayInterop Manager responsible for coordinating
+//	and managing core GameplayInterop systems and functionality.
+//=============================================================================
 
 #pragma once
 

@@ -1,6 +1,15 @@
-/*
-Copyright © 2027 Arvur GmbH / Robin Hasenbach.
-*/
+//	Copyright © 2027 Robin Hasenbach
+//	SPDX-License-Identifier: Apache-2.0
+//
+//=============================================================================
+//	PLUGIN:		GameplayInterop
+//	MODULE:		GameplayInterop
+//	FILE:		GameplayInteropComponent.cpp
+//
+//	DESCRIPTION:
+//	Implements Actor communication and interoperability, including
+//	Action handling, Event broadcasting, and interaction with other Actors.
+//=============================================================================
 
 #include "GameplayInteropSystem/GameplayInteropComponent.h"
 
