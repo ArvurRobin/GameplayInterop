@@ -679,9 +679,36 @@ FPropertyConfig_Byte UPropertiesConfigFunctionLibrary::MakeConfigByte(uint8 valu
 {
 	FPropertyConfig_Byte Out;
 	Out.Info = info;
-	Out.Value = clampMinimum ? FMath::Max(value, minimumValue) : value;
+	Out.Value = value;
+	if (clampMinimum) { Out.Value = FMath::Max(Out.Value, minimumValue); }
 	if (clampMaximum) { Out.Value = FMath::Min(Out.Value, maximumValue); }
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
@@ -689,6 +716,7 @@ FPropertyConfig_Byte UPropertiesConfigFunctionLibrary::MakeConfigByte(uint8 valu
 	Out.UseAsEnum = useAsEnum;
 	Out.EnumOptions = enumOptions;
 	Out.IsArray = false;
+
 	return Out;
 }
 
@@ -697,7 +725,33 @@ FPropertyConfig_Byte UPropertiesConfigFunctionLibrary::MakeConfigByteArray(const
 	FPropertyConfig_Byte Out;
 	Out.Info = info;
 	Out.Values = values;
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
@@ -705,6 +759,7 @@ FPropertyConfig_Byte UPropertiesConfigFunctionLibrary::MakeConfigByteArray(const
 	Out.UseAsEnum = useAsEnum;
 	Out.EnumOptions = enumOptions;
 	Out.IsArray = true;
+
 	return Out;
 }
 
@@ -715,12 +770,39 @@ FPropertyConfig_Integer UPropertiesConfigFunctionLibrary::MakeConfigInteger(int3
 	Out.Value = value;
 	if (clampMinimum) { Out.Value = FMath::Max(Out.Value, minimumValue); }
 	if (clampMaximum) { Out.Value = FMath::Min(Out.Value, maximumValue); }
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
 	Out.MaximumValue = maximumValue;
 	Out.IsArray = false;
+
 	return Out;
 }
 
@@ -729,12 +811,39 @@ FPropertyConfig_Integer UPropertiesConfigFunctionLibrary::MakeConfigIntegerArray
 	FPropertyConfig_Integer Out;
 	Out.Info = info;
 	Out.Values = values;
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
 	Out.MaximumValue = maximumValue;
 	Out.IsArray = true;
+
 	return Out;
 }
 
@@ -745,12 +854,39 @@ FPropertyConfig_Integer64 UPropertiesConfigFunctionLibrary::MakeConfigInteger64(
 	Out.Value = value;
 	if (clampMinimum) { Out.Value = FMath::Max(Out.Value, minimumValue); }
 	if (clampMaximum) { Out.Value = FMath::Min(Out.Value, maximumValue); }
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
 	Out.MaximumValue = maximumValue;
 	Out.IsArray = false;
+
 	return Out;
 }
 
@@ -759,12 +895,39 @@ FPropertyConfig_Integer64 UPropertiesConfigFunctionLibrary::MakeConfigInteger64A
 	FPropertyConfig_Integer64 Out;
 	Out.Info = info;
 	Out.Values = values;
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
 	Out.MaximumValue = maximumValue;
 	Out.IsArray = true;
+
 	return Out;
 }
 
@@ -775,12 +938,39 @@ FPropertyConfig_Float UPropertiesConfigFunctionLibrary::MakeConfigFloat(double v
 	Out.Value = value;
 	if (clampMinimum) { Out.Value = FMath::Max(Out.Value, minimumValue); }
 	if (clampMaximum) { Out.Value = FMath::Min(Out.Value, maximumValue); }
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
 	Out.MaximumValue = maximumValue;
 	Out.IsArray = false;
+
 	return Out;
 }
 
@@ -789,12 +979,39 @@ FPropertyConfig_Float UPropertiesConfigFunctionLibrary::MakeConfigFloatArray(con
 	FPropertyConfig_Float Out;
 	Out.Info = info;
 	Out.Values = values;
-	Out.Unit = unit;
+
+	Out.UnitType = GameplayInteropUnits::GetUnitType(unit);
+	Out.UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+	Out.UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+	Out.UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+	Out.UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+	Out.UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+	Out.UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+	Out.UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+	Out.UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+	Out.UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+	Out.UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+	Out.UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+	Out.UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+	Out.UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+	Out.UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+	Out.UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+	Out.UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+	Out.UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+	Out.UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+	Out.UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+	Out.UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+	Out.UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+	Out.UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+	Out.UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+	Out.UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
 	Out.ClampMinimum = clampMinimum;
 	Out.MinimumValue = minimumValue;
 	Out.ClampMaximum = clampMaximum;
 	Out.MaximumValue = maximumValue;
 	Out.IsArray = true;
+
 	return Out;
 }
 
@@ -1365,7 +1582,31 @@ bool UPropertiesConfigFunctionLibrary::ConvertPropertyConfigEntryToPropertyConfi
 
 	propertyConfig = FPropertyConfig_Byte();
 	propertyConfig.IsArray = propertyConfigEntry.PropertyInfo.IsArray;
-	propertyConfig.Unit = propertyConfigEntry.Unit;
+	propertyConfig.UnitType = propertyConfigEntry.UnitType;
+	propertyConfig.UnitRatio = propertyConfigEntry.UnitRatio;
+	propertyConfig.UnitTime = propertyConfigEntry.UnitTime;
+	propertyConfig.UnitDistanceAndLength = propertyConfigEntry.UnitDistanceAndLength;
+	propertyConfig.UnitVelocityAndSpeed = propertyConfigEntry.UnitVelocityAndSpeed;
+	propertyConfig.UnitAcceleration = propertyConfigEntry.UnitAcceleration;
+	propertyConfig.UnitAngles = propertyConfigEntry.UnitAngles;
+	propertyConfig.UnitAngularVelocity = propertyConfigEntry.UnitAngularVelocity;
+	propertyConfig.UnitLuminousFlux = propertyConfigEntry.UnitLuminousFlux;
+	propertyConfig.UnitLuminousIntensity = propertyConfigEntry.UnitLuminousIntensity;
+	propertyConfig.UnitIlluminance = propertyConfigEntry.UnitIlluminance;
+	propertyConfig.UnitLuminance = propertyConfigEntry.UnitLuminance;
+	propertyConfig.UnitTemperature = propertyConfigEntry.UnitTemperature;
+	propertyConfig.UnitMass = propertyConfigEntry.UnitMass;
+	propertyConfig.UnitDensity = propertyConfigEntry.UnitDensity;
+	propertyConfig.UnitPressure = propertyConfigEntry.UnitPressure;
+	propertyConfig.UnitDigitalInformation = propertyConfigEntry.UnitDigitalInformation;
+	propertyConfig.UnitFrequency = propertyConfigEntry.UnitFrequency;
+	propertyConfig.UnitElectricalCurrent = propertyConfigEntry.UnitElectricalCurrent;
+	propertyConfig.UnitElectricalVoltage = propertyConfigEntry.UnitElectricalVoltage;
+	propertyConfig.UnitElectricalResistance = propertyConfigEntry.UnitElectricalResistance;
+	propertyConfig.UnitElectricalPower = propertyConfigEntry.UnitElectricalPower;
+	propertyConfig.UnitElectricalCharge = propertyConfigEntry.UnitElectricalCharge;
+	propertyConfig.UnitElectricalEnergy = propertyConfigEntry.UnitElectricalEnergy;
+	propertyConfig.UnitElectricalPowerConsumption = propertyConfigEntry.UnitElectricalPowerConsumption;
 	propertyConfig.ClampMinimum = propertyConfigEntry.bClampMin;
 	propertyConfig.ClampMaximum = propertyConfigEntry.bClampMax;
 	propertyConfig.UseAsEnum = propertyConfigEntry.bUseAsEnum;
@@ -1385,7 +1626,31 @@ bool UPropertiesConfigFunctionLibrary::ConvertPropertyConfigEntryToPropertyConfi
 
 	propertyConfig = FPropertyConfig_Integer();
 	propertyConfig.IsArray = propertyConfigEntry.PropertyInfo.IsArray;
-	propertyConfig.Unit = propertyConfigEntry.Unit;
+	propertyConfig.UnitType = propertyConfigEntry.UnitType;
+	propertyConfig.UnitRatio = propertyConfigEntry.UnitRatio;
+	propertyConfig.UnitTime = propertyConfigEntry.UnitTime;
+	propertyConfig.UnitDistanceAndLength = propertyConfigEntry.UnitDistanceAndLength;
+	propertyConfig.UnitVelocityAndSpeed = propertyConfigEntry.UnitVelocityAndSpeed;
+	propertyConfig.UnitAcceleration = propertyConfigEntry.UnitAcceleration;
+	propertyConfig.UnitAngles = propertyConfigEntry.UnitAngles;
+	propertyConfig.UnitAngularVelocity = propertyConfigEntry.UnitAngularVelocity;
+	propertyConfig.UnitLuminousFlux = propertyConfigEntry.UnitLuminousFlux;
+	propertyConfig.UnitLuminousIntensity = propertyConfigEntry.UnitLuminousIntensity;
+	propertyConfig.UnitIlluminance = propertyConfigEntry.UnitIlluminance;
+	propertyConfig.UnitLuminance = propertyConfigEntry.UnitLuminance;
+	propertyConfig.UnitTemperature = propertyConfigEntry.UnitTemperature;
+	propertyConfig.UnitMass = propertyConfigEntry.UnitMass;
+	propertyConfig.UnitDensity = propertyConfigEntry.UnitDensity;
+	propertyConfig.UnitPressure = propertyConfigEntry.UnitPressure;
+	propertyConfig.UnitDigitalInformation = propertyConfigEntry.UnitDigitalInformation;
+	propertyConfig.UnitFrequency = propertyConfigEntry.UnitFrequency;
+	propertyConfig.UnitElectricalCurrent = propertyConfigEntry.UnitElectricalCurrent;
+	propertyConfig.UnitElectricalVoltage = propertyConfigEntry.UnitElectricalVoltage;
+	propertyConfig.UnitElectricalResistance = propertyConfigEntry.UnitElectricalResistance;
+	propertyConfig.UnitElectricalPower = propertyConfigEntry.UnitElectricalPower;
+	propertyConfig.UnitElectricalCharge = propertyConfigEntry.UnitElectricalCharge;
+	propertyConfig.UnitElectricalEnergy = propertyConfigEntry.UnitElectricalEnergy;
+	propertyConfig.UnitElectricalPowerConsumption = propertyConfigEntry.UnitElectricalPowerConsumption;
 	propertyConfig.ClampMinimum = propertyConfigEntry.bClampMin;
 	propertyConfig.ClampMaximum = propertyConfigEntry.bClampMax;
 	propertyConfig.Info = propertyConfigEntry.ConfigInfo;
@@ -1419,7 +1684,31 @@ bool UPropertiesConfigFunctionLibrary::ConvertPropertyConfigEntryToPropertyConfi
 
 	propertyConfig = FPropertyConfig_Integer64();
 	propertyConfig.IsArray = propertyConfigEntry.PropertyInfo.IsArray;
-	propertyConfig.Unit = propertyConfigEntry.Unit;
+	propertyConfig.UnitType = propertyConfigEntry.UnitType;
+	propertyConfig.UnitRatio = propertyConfigEntry.UnitRatio;
+	propertyConfig.UnitTime = propertyConfigEntry.UnitTime;
+	propertyConfig.UnitDistanceAndLength = propertyConfigEntry.UnitDistanceAndLength;
+	propertyConfig.UnitVelocityAndSpeed = propertyConfigEntry.UnitVelocityAndSpeed;
+	propertyConfig.UnitAcceleration = propertyConfigEntry.UnitAcceleration;
+	propertyConfig.UnitAngles = propertyConfigEntry.UnitAngles;
+	propertyConfig.UnitAngularVelocity = propertyConfigEntry.UnitAngularVelocity;
+	propertyConfig.UnitLuminousFlux = propertyConfigEntry.UnitLuminousFlux;
+	propertyConfig.UnitLuminousIntensity = propertyConfigEntry.UnitLuminousIntensity;
+	propertyConfig.UnitIlluminance = propertyConfigEntry.UnitIlluminance;
+	propertyConfig.UnitLuminance = propertyConfigEntry.UnitLuminance;
+	propertyConfig.UnitTemperature = propertyConfigEntry.UnitTemperature;
+	propertyConfig.UnitMass = propertyConfigEntry.UnitMass;
+	propertyConfig.UnitDensity = propertyConfigEntry.UnitDensity;
+	propertyConfig.UnitPressure = propertyConfigEntry.UnitPressure;
+	propertyConfig.UnitDigitalInformation = propertyConfigEntry.UnitDigitalInformation;
+	propertyConfig.UnitFrequency = propertyConfigEntry.UnitFrequency;
+	propertyConfig.UnitElectricalCurrent = propertyConfigEntry.UnitElectricalCurrent;
+	propertyConfig.UnitElectricalVoltage = propertyConfigEntry.UnitElectricalVoltage;
+	propertyConfig.UnitElectricalResistance = propertyConfigEntry.UnitElectricalResistance;
+	propertyConfig.UnitElectricalPower = propertyConfigEntry.UnitElectricalPower;
+	propertyConfig.UnitElectricalCharge = propertyConfigEntry.UnitElectricalCharge;
+	propertyConfig.UnitElectricalEnergy = propertyConfigEntry.UnitElectricalEnergy;
+	propertyConfig.UnitElectricalPowerConsumption = propertyConfigEntry.UnitElectricalPowerConsumption;
 	propertyConfig.ClampMinimum = propertyConfigEntry.bClampMin;
 	propertyConfig.ClampMaximum = propertyConfigEntry.bClampMax;
 	propertyConfig.Info = propertyConfigEntry.ConfigInfo;
@@ -1453,7 +1742,31 @@ bool UPropertiesConfigFunctionLibrary::ConvertPropertyConfigEntryToPropertyConfi
 
 	propertyConfig = FPropertyConfig_Float();
 	propertyConfig.IsArray = propertyConfigEntry.PropertyInfo.IsArray;
-	propertyConfig.Unit = propertyConfigEntry.Unit;
+	propertyConfig.UnitType = propertyConfigEntry.UnitType;
+	propertyConfig.UnitRatio = propertyConfigEntry.UnitRatio;
+	propertyConfig.UnitTime = propertyConfigEntry.UnitTime;
+	propertyConfig.UnitDistanceAndLength = propertyConfigEntry.UnitDistanceAndLength;
+	propertyConfig.UnitVelocityAndSpeed = propertyConfigEntry.UnitVelocityAndSpeed;
+	propertyConfig.UnitAcceleration = propertyConfigEntry.UnitAcceleration;
+	propertyConfig.UnitAngles = propertyConfigEntry.UnitAngles;
+	propertyConfig.UnitAngularVelocity = propertyConfigEntry.UnitAngularVelocity;
+	propertyConfig.UnitLuminousFlux = propertyConfigEntry.UnitLuminousFlux;
+	propertyConfig.UnitLuminousIntensity = propertyConfigEntry.UnitLuminousIntensity;
+	propertyConfig.UnitIlluminance = propertyConfigEntry.UnitIlluminance;
+	propertyConfig.UnitLuminance = propertyConfigEntry.UnitLuminance;
+	propertyConfig.UnitTemperature = propertyConfigEntry.UnitTemperature;
+	propertyConfig.UnitMass = propertyConfigEntry.UnitMass;
+	propertyConfig.UnitDensity = propertyConfigEntry.UnitDensity;
+	propertyConfig.UnitPressure = propertyConfigEntry.UnitPressure;
+	propertyConfig.UnitDigitalInformation = propertyConfigEntry.UnitDigitalInformation;
+	propertyConfig.UnitFrequency = propertyConfigEntry.UnitFrequency;
+	propertyConfig.UnitElectricalCurrent = propertyConfigEntry.UnitElectricalCurrent;
+	propertyConfig.UnitElectricalVoltage = propertyConfigEntry.UnitElectricalVoltage;
+	propertyConfig.UnitElectricalResistance = propertyConfigEntry.UnitElectricalResistance;
+	propertyConfig.UnitElectricalPower = propertyConfigEntry.UnitElectricalPower;
+	propertyConfig.UnitElectricalCharge = propertyConfigEntry.UnitElectricalCharge;
+	propertyConfig.UnitElectricalEnergy = propertyConfigEntry.UnitElectricalEnergy;
+	propertyConfig.UnitElectricalPowerConsumption = propertyConfigEntry.UnitElectricalPowerConsumption;
 	propertyConfig.ClampMinimum = propertyConfigEntry.bClampMin;
 	propertyConfig.ClampMaximum = propertyConfigEntry.bClampMax;
 	propertyConfig.Info = propertyConfigEntry.ConfigInfo;

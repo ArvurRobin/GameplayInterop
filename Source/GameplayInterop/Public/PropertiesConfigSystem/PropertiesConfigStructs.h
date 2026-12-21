@@ -17,6 +17,7 @@
 #include "GameplayInteropEnums.h"
 #include "PropertiesSystem/PropertiesStructs.h"
 #include "NiagaraSystem.h"
+#include "GameplayInteropUnitUtilities.h"
 #include "PropertiesConfigStructs.generated.h"
 
 USTRUCT(BlueprintType, Category = "GameplayInterop|Config", meta = (DisplayName = "Property Config Info"))
@@ -123,8 +124,80 @@ struct FPropertyConfig_Byte
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (EditCondition = "IsArray", EditConditionHides))
     TArray<uint8> Values = TArray<uint8>();
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
-    TEnumAsByte<EGameplayInteropUnitsOfMeasurement> Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement Type"))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Ratio", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Ratio> UnitRatio = EGameplayInteropUnitsOfMeasurement_Ratio::Percentage;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Time", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Time> UnitTime = EGameplayInteropUnitsOfMeasurement_Time::Seconds;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DistanceAndLength", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DistanceAndLength> UnitDistanceAndLength = EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Meters;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::VelocityAndSpeed", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed> UnitVelocityAndSpeed = EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed::MetersPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Acceleration", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Acceleration> UnitAcceleration = EGameplayInteropUnitsOfMeasurement_Acceleration::MetersPerSecondSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Angles", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Angles> UnitAngles = EGameplayInteropUnitsOfMeasurement_Angles::Degrees;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::AngularVelocity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_AngularVelocity> UnitAngularVelocity = EGameplayInteropUnitsOfMeasurement_AngularVelocity::DegreesPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousFlux", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousFlux> UnitLuminousFlux = EGameplayInteropUnitsOfMeasurement_LuminousFlux::Lumens;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousIntensity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousIntensity> UnitLuminousIntensity = EGameplayInteropUnitsOfMeasurement_LuminousIntensity::Candela;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Illuminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Illuminance> UnitIlluminance = EGameplayInteropUnitsOfMeasurement_Illuminance::Lux;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Luminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Luminance> UnitLuminance = EGameplayInteropUnitsOfMeasurement_Luminance::CandelaPerMeterSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Temperature", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Temperature> UnitTemperature = EGameplayInteropUnitsOfMeasurement_Temperature::Celsius;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Mass", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Mass> UnitMass = EGameplayInteropUnitsOfMeasurement_Mass::Kilograms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Density", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Density> UnitDensity = EGameplayInteropUnitsOfMeasurement_Density::KilogramsPerCubicMeter;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Pressure", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Pressure> UnitPressure = EGameplayInteropUnitsOfMeasurement_Pressure::Pascals;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DigitalInformation", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DigitalInformation> UnitDigitalInformation = EGameplayInteropUnitsOfMeasurement_DigitalInformation::ByteUnit;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Frequency", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Frequency> UnitFrequency = EGameplayInteropUnitsOfMeasurement_Frequency::Hertz;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCurrent", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCurrent> UnitElectricalCurrent = EGameplayInteropUnitsOfMeasurement_ElectricalCurrent::Amperes;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalVoltage", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalVoltage> UnitElectricalVoltage = EGameplayInteropUnitsOfMeasurement_ElectricalVoltage::Volts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalResistance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalResistance> UnitElectricalResistance = EGameplayInteropUnitsOfMeasurement_ElectricalResistance::Ohms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPower", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPower> UnitElectricalPower = EGameplayInteropUnitsOfMeasurement_ElectricalPower::Watts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCharge", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCharge> UnitElectricalCharge = EGameplayInteropUnitsOfMeasurement_ElectricalCharge::Coloumb;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalEnergy", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalEnergy> UnitElectricalEnergy = EGameplayInteropUnitsOfMeasurement_ElectricalEnergy::Joules;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPowerConsumption", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption> UnitElectricalPowerConsumption = EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption::KilowattsPerHour;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
     bool ClampMinimum = false;
@@ -152,7 +225,33 @@ struct FPropertyConfig_Byte
         IsArray = false;
         Values = TArray<uint8>();
         Value = 0;
-        Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+		
+        UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+        UnitRatio = GameplayInteropUnits::GetDefaultUnitForRatio();
+        UnitTime = GameplayInteropUnits::GetDefaultUnitForTime();
+        UnitDistanceAndLength = GameplayInteropUnits::GetDefaultUnitForDistanceAndLength();
+        UnitVelocityAndSpeed = GameplayInteropUnits::GetDefaultUnitForVelocityAndSpeed();
+        UnitAcceleration = GameplayInteropUnits::GetDefaultUnitForAcceleration();
+        UnitAngles = GameplayInteropUnits::GetDefaultUnitForAngles();
+        UnitAngularVelocity = GameplayInteropUnits::GetDefaultUnitForAngularVelocity();
+        UnitLuminousFlux = GameplayInteropUnits::GetDefaultUnitForLuminousFlux();
+        UnitLuminousIntensity = GameplayInteropUnits::GetDefaultUnitForLuminousIntensity();
+        UnitIlluminance = GameplayInteropUnits::GetDefaultUnitForIlluminance();
+        UnitLuminance = GameplayInteropUnits::GetDefaultUnitForLuminance();
+        UnitTemperature = GameplayInteropUnits::GetDefaultUnitForTemperature();
+        UnitMass = GameplayInteropUnits::GetDefaultUnitForMass();
+        UnitDensity = GameplayInteropUnits::GetDefaultUnitForDensity();
+        UnitPressure = GameplayInteropUnits::GetDefaultUnitForPressure();
+        UnitDigitalInformation = GameplayInteropUnits::GetDefaultUnitForDigitalInformation();
+        UnitFrequency = GameplayInteropUnits::GetDefaultUnitForFrequency();
+        UnitElectricalCurrent = GameplayInteropUnits::GetDefaultUnitForElectricalCurrent();
+        UnitElectricalVoltage = GameplayInteropUnits::GetDefaultUnitForElectricalVoltage();
+        UnitElectricalResistance = GameplayInteropUnits::GetDefaultUnitForElectricalResistance();
+        UnitElectricalPower = GameplayInteropUnits::GetDefaultUnitForElectricalPower();
+        UnitElectricalCharge = GameplayInteropUnits::GetDefaultUnitForElectricalCharge();
+        UnitElectricalEnergy = GameplayInteropUnits::GetDefaultUnitForElectricalEnergy();
+        UnitElectricalPowerConsumption = GameplayInteropUnits::GetDefaultUnitForElectricalPowerConsumption();
+		
         ClampMinimum = false;
         MinimumValue = MIN_uint8;
         ClampMaximum = false;
@@ -166,7 +265,33 @@ struct FPropertyConfig_Byte
     {
         IsArray = false;
         Value = value;
-        Unit = unit;
+		
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+		
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -180,7 +305,33 @@ struct FPropertyConfig_Byte
     {
         IsArray = true;
         Values = values;
-        Unit = unit;
+		
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+		
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -204,10 +355,80 @@ struct FPropertyConfig_Integer
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (EditCondition = "IsArray", EditConditionHides))
     TArray<int32> Values = TArray<int32>();
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement Type"))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
-    TEnumAsByte<EGameplayInteropUnitsOfMeasurement> Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Ratio", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Ratio> UnitRatio = EGameplayInteropUnitsOfMeasurement_Ratio::Percentage;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Time", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Time> UnitTime = EGameplayInteropUnitsOfMeasurement_Time::Seconds;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DistanceAndLength", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DistanceAndLength> UnitDistanceAndLength = EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Meters;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::VelocityAndSpeed", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed> UnitVelocityAndSpeed = EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed::MetersPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Acceleration", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Acceleration> UnitAcceleration = EGameplayInteropUnitsOfMeasurement_Acceleration::MetersPerSecondSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Angles", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Angles> UnitAngles = EGameplayInteropUnitsOfMeasurement_Angles::Degrees;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::AngularVelocity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_AngularVelocity> UnitAngularVelocity = EGameplayInteropUnitsOfMeasurement_AngularVelocity::DegreesPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousFlux", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousFlux> UnitLuminousFlux = EGameplayInteropUnitsOfMeasurement_LuminousFlux::Lumens;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousIntensity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousIntensity> UnitLuminousIntensity = EGameplayInteropUnitsOfMeasurement_LuminousIntensity::Candela;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Illuminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Illuminance> UnitIlluminance = EGameplayInteropUnitsOfMeasurement_Illuminance::Lux;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Luminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Luminance> UnitLuminance = EGameplayInteropUnitsOfMeasurement_Luminance::CandelaPerMeterSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Temperature", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Temperature> UnitTemperature = EGameplayInteropUnitsOfMeasurement_Temperature::Celsius;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Mass", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Mass> UnitMass = EGameplayInteropUnitsOfMeasurement_Mass::Kilograms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Density", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Density> UnitDensity = EGameplayInteropUnitsOfMeasurement_Density::KilogramsPerCubicMeter;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Pressure", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Pressure> UnitPressure = EGameplayInteropUnitsOfMeasurement_Pressure::Pascals;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DigitalInformation", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DigitalInformation> UnitDigitalInformation = EGameplayInteropUnitsOfMeasurement_DigitalInformation::ByteUnit;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Frequency", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Frequency> UnitFrequency = EGameplayInteropUnitsOfMeasurement_Frequency::Hertz;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCurrent", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCurrent> UnitElectricalCurrent = EGameplayInteropUnitsOfMeasurement_ElectricalCurrent::Amperes;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalVoltage", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalVoltage> UnitElectricalVoltage = EGameplayInteropUnitsOfMeasurement_ElectricalVoltage::Volts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalResistance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalResistance> UnitElectricalResistance = EGameplayInteropUnitsOfMeasurement_ElectricalResistance::Ohms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPower", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPower> UnitElectricalPower = EGameplayInteropUnitsOfMeasurement_ElectricalPower::Watts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCharge", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCharge> UnitElectricalCharge = EGameplayInteropUnitsOfMeasurement_ElectricalCharge::Coloumb;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalEnergy", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalEnergy> UnitElectricalEnergy = EGameplayInteropUnitsOfMeasurement_ElectricalEnergy::Joules;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPowerConsumption", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption> UnitElectricalPowerConsumption = EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption::KilowattsPerHour;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
     bool ClampMinimum = false;
 
@@ -228,7 +449,33 @@ struct FPropertyConfig_Integer
         IsArray = false;
         Values = TArray<int32>();
         Value = 0;
-        Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+
+        UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+        UnitRatio = GameplayInteropUnits::GetDefaultUnitForRatio();
+        UnitTime = GameplayInteropUnits::GetDefaultUnitForTime();
+        UnitDistanceAndLength = GameplayInteropUnits::GetDefaultUnitForDistanceAndLength();
+        UnitVelocityAndSpeed = GameplayInteropUnits::GetDefaultUnitForVelocityAndSpeed();
+        UnitAcceleration = GameplayInteropUnits::GetDefaultUnitForAcceleration();
+        UnitAngles = GameplayInteropUnits::GetDefaultUnitForAngles();
+        UnitAngularVelocity = GameplayInteropUnits::GetDefaultUnitForAngularVelocity();
+        UnitLuminousFlux = GameplayInteropUnits::GetDefaultUnitForLuminousFlux();
+        UnitLuminousIntensity = GameplayInteropUnits::GetDefaultUnitForLuminousIntensity();
+        UnitIlluminance = GameplayInteropUnits::GetDefaultUnitForIlluminance();
+        UnitLuminance = GameplayInteropUnits::GetDefaultUnitForLuminance();
+        UnitTemperature = GameplayInteropUnits::GetDefaultUnitForTemperature();
+        UnitMass = GameplayInteropUnits::GetDefaultUnitForMass();
+        UnitDensity = GameplayInteropUnits::GetDefaultUnitForDensity();
+        UnitPressure = GameplayInteropUnits::GetDefaultUnitForPressure();
+        UnitDigitalInformation = GameplayInteropUnits::GetDefaultUnitForDigitalInformation();
+        UnitFrequency = GameplayInteropUnits::GetDefaultUnitForFrequency();
+        UnitElectricalCurrent = GameplayInteropUnits::GetDefaultUnitForElectricalCurrent();
+        UnitElectricalVoltage = GameplayInteropUnits::GetDefaultUnitForElectricalVoltage();
+        UnitElectricalResistance = GameplayInteropUnits::GetDefaultUnitForElectricalResistance();
+        UnitElectricalPower = GameplayInteropUnits::GetDefaultUnitForElectricalPower();
+        UnitElectricalCharge = GameplayInteropUnits::GetDefaultUnitForElectricalCharge();
+        UnitElectricalEnergy = GameplayInteropUnits::GetDefaultUnitForElectricalEnergy();
+        UnitElectricalPowerConsumption = GameplayInteropUnits::GetDefaultUnitForElectricalPowerConsumption();
+
         ClampMinimum = false;
         MinimumValue = MIN_int32;
         ClampMaximum = false;
@@ -240,7 +487,33 @@ struct FPropertyConfig_Integer
     {
         IsArray = false;
         Value = value;
-        Unit = unit;
+
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -252,7 +525,33 @@ struct FPropertyConfig_Integer
     {
         IsArray = true;
         Values = values;
-        Unit = unit;
+
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -274,10 +573,81 @@ struct FPropertyConfig_Integer64
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (EditCondition = "IsArray", EditConditionHides))
     TArray<int64> Values = TArray<int64>();
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement Type"))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
-    TEnumAsByte<EGameplayInteropUnitsOfMeasurement> Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Ratio", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Ratio> UnitRatio = EGameplayInteropUnitsOfMeasurement_Ratio::Percentage;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Time", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Time> UnitTime = EGameplayInteropUnitsOfMeasurement_Time::Seconds;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DistanceAndLength", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DistanceAndLength> UnitDistanceAndLength = EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Meters;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::VelocityAndSpeed", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed> UnitVelocityAndSpeed = EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed::MetersPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Acceleration", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Acceleration> UnitAcceleration = EGameplayInteropUnitsOfMeasurement_Acceleration::MetersPerSecondSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Angles", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Angles> UnitAngles = EGameplayInteropUnitsOfMeasurement_Angles::Degrees;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::AngularVelocity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_AngularVelocity> UnitAngularVelocity = EGameplayInteropUnitsOfMeasurement_AngularVelocity::DegreesPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousFlux", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousFlux> UnitLuminousFlux = EGameplayInteropUnitsOfMeasurement_LuminousFlux::Lumens;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousIntensity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousIntensity> UnitLuminousIntensity = EGameplayInteropUnitsOfMeasurement_LuminousIntensity::Candela;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Illuminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Illuminance> UnitIlluminance = EGameplayInteropUnitsOfMeasurement_Illuminance::Lux;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Luminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Luminance> UnitLuminance = EGameplayInteropUnitsOfMeasurement_Luminance::CandelaPerMeterSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Temperature", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Temperature> UnitTemperature = EGameplayInteropUnitsOfMeasurement_Temperature::Celsius;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Mass", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Mass> UnitMass = EGameplayInteropUnitsOfMeasurement_Mass::Kilograms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Density", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Density> UnitDensity = EGameplayInteropUnitsOfMeasurement_Density::KilogramsPerCubicMeter;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Pressure", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Pressure> UnitPressure = EGameplayInteropUnitsOfMeasurement_Pressure::Pascals;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DigitalInformation", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DigitalInformation> UnitDigitalInformation = EGameplayInteropUnitsOfMeasurement_DigitalInformation::ByteUnit;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Frequency", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Frequency> UnitFrequency = EGameplayInteropUnitsOfMeasurement_Frequency::Hertz;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCurrent", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCurrent> UnitElectricalCurrent = EGameplayInteropUnitsOfMeasurement_ElectricalCurrent::Amperes;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalVoltage", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalVoltage> UnitElectricalVoltage = EGameplayInteropUnitsOfMeasurement_ElectricalVoltage::Volts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalResistance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalResistance> UnitElectricalResistance = EGameplayInteropUnitsOfMeasurement_ElectricalResistance::Ohms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPower", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPower> UnitElectricalPower = EGameplayInteropUnitsOfMeasurement_ElectricalPower::Watts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCharge", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCharge> UnitElectricalCharge = EGameplayInteropUnitsOfMeasurement_ElectricalCharge::Coloumb;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalEnergy", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalEnergy> UnitElectricalEnergy = EGameplayInteropUnitsOfMeasurement_ElectricalEnergy::Joules;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPowerConsumption", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption> UnitElectricalPowerConsumption = EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption::KilowattsPerHour;
+    
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
     bool ClampMinimum = false;
 
@@ -298,7 +668,33 @@ struct FPropertyConfig_Integer64
         IsArray = false;
         Values = TArray<int64>();
         Value = 0;
-        Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+
+        UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+        UnitRatio = GameplayInteropUnits::GetDefaultUnitForRatio();
+        UnitTime = GameplayInteropUnits::GetDefaultUnitForTime();
+        UnitDistanceAndLength = GameplayInteropUnits::GetDefaultUnitForDistanceAndLength();
+        UnitVelocityAndSpeed = GameplayInteropUnits::GetDefaultUnitForVelocityAndSpeed();
+        UnitAcceleration = GameplayInteropUnits::GetDefaultUnitForAcceleration();
+        UnitAngles = GameplayInteropUnits::GetDefaultUnitForAngles();
+        UnitAngularVelocity = GameplayInteropUnits::GetDefaultUnitForAngularVelocity();
+        UnitLuminousFlux = GameplayInteropUnits::GetDefaultUnitForLuminousFlux();
+        UnitLuminousIntensity = GameplayInteropUnits::GetDefaultUnitForLuminousIntensity();
+        UnitIlluminance = GameplayInteropUnits::GetDefaultUnitForIlluminance();
+        UnitLuminance = GameplayInteropUnits::GetDefaultUnitForLuminance();
+        UnitTemperature = GameplayInteropUnits::GetDefaultUnitForTemperature();
+        UnitMass = GameplayInteropUnits::GetDefaultUnitForMass();
+        UnitDensity = GameplayInteropUnits::GetDefaultUnitForDensity();
+        UnitPressure = GameplayInteropUnits::GetDefaultUnitForPressure();
+        UnitDigitalInformation = GameplayInteropUnits::GetDefaultUnitForDigitalInformation();
+        UnitFrequency = GameplayInteropUnits::GetDefaultUnitForFrequency();
+        UnitElectricalCurrent = GameplayInteropUnits::GetDefaultUnitForElectricalCurrent();
+        UnitElectricalVoltage = GameplayInteropUnits::GetDefaultUnitForElectricalVoltage();
+        UnitElectricalResistance = GameplayInteropUnits::GetDefaultUnitForElectricalResistance();
+        UnitElectricalPower = GameplayInteropUnits::GetDefaultUnitForElectricalPower();
+        UnitElectricalCharge = GameplayInteropUnits::GetDefaultUnitForElectricalCharge();
+        UnitElectricalEnergy = GameplayInteropUnits::GetDefaultUnitForElectricalEnergy();
+        UnitElectricalPowerConsumption = GameplayInteropUnits::GetDefaultUnitForElectricalPowerConsumption();
+
         ClampMinimum = false;
         MinimumValue = MIN_int64;
         ClampMaximum = false;
@@ -310,7 +706,33 @@ struct FPropertyConfig_Integer64
     {
         IsArray = false;
         Value = value;
-        Unit = unit;
+
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -322,7 +744,33 @@ struct FPropertyConfig_Integer64
     {
         IsArray = true;
         Values = values;
-        Unit = unit;
+
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -345,8 +793,80 @@ struct FPropertyConfig_Float
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (EditCondition = "IsArray", EditConditionHides))
     TArray<double> Values = TArray<double>();
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
-    TEnumAsByte<EGameplayInteropUnitsOfMeasurement> Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement Type"))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Ratio", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Ratio> UnitRatio = EGameplayInteropUnitsOfMeasurement_Ratio::Percentage;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Time", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Time> UnitTime = EGameplayInteropUnitsOfMeasurement_Time::Seconds;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DistanceAndLength", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DistanceAndLength> UnitDistanceAndLength = EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Meters;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::VelocityAndSpeed", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed> UnitVelocityAndSpeed = EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed::MetersPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Acceleration", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Acceleration> UnitAcceleration = EGameplayInteropUnitsOfMeasurement_Acceleration::MetersPerSecondSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Angles", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Angles> UnitAngles = EGameplayInteropUnitsOfMeasurement_Angles::Degrees;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::AngularVelocity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_AngularVelocity> UnitAngularVelocity = EGameplayInteropUnitsOfMeasurement_AngularVelocity::DegreesPerSecond;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousFlux", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousFlux> UnitLuminousFlux = EGameplayInteropUnitsOfMeasurement_LuminousFlux::Lumens;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousIntensity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousIntensity> UnitLuminousIntensity = EGameplayInteropUnitsOfMeasurement_LuminousIntensity::Candela;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Illuminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Illuminance> UnitIlluminance = EGameplayInteropUnitsOfMeasurement_Illuminance::Lux;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Luminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Luminance> UnitLuminance = EGameplayInteropUnitsOfMeasurement_Luminance::CandelaPerMeterSquared;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Temperature", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Temperature> UnitTemperature = EGameplayInteropUnitsOfMeasurement_Temperature::Celsius;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Mass", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Mass> UnitMass = EGameplayInteropUnitsOfMeasurement_Mass::Kilograms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Density", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Density> UnitDensity = EGameplayInteropUnitsOfMeasurement_Density::KilogramsPerCubicMeter;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Pressure", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Pressure> UnitPressure = EGameplayInteropUnitsOfMeasurement_Pressure::Pascals;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DigitalInformation", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DigitalInformation> UnitDigitalInformation = EGameplayInteropUnitsOfMeasurement_DigitalInformation::ByteUnit;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Frequency", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Frequency> UnitFrequency = EGameplayInteropUnitsOfMeasurement_Frequency::Hertz;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCurrent", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCurrent> UnitElectricalCurrent = EGameplayInteropUnitsOfMeasurement_ElectricalCurrent::Amperes;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalVoltage", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalVoltage> UnitElectricalVoltage = EGameplayInteropUnitsOfMeasurement_ElectricalVoltage::Volts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalResistance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalResistance> UnitElectricalResistance = EGameplayInteropUnitsOfMeasurement_ElectricalResistance::Ohms;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPower", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPower> UnitElectricalPower = EGameplayInteropUnitsOfMeasurement_ElectricalPower::Watts;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCharge", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCharge> UnitElectricalCharge = EGameplayInteropUnitsOfMeasurement_ElectricalCharge::Coloumb;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalEnergy", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalEnergy> UnitElectricalEnergy = EGameplayInteropUnitsOfMeasurement_ElectricalEnergy::Joules;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPowerConsumption", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption> UnitElectricalPowerConsumption = EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption::KilowattsPerHour;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config")
     bool ClampMinimum = false;
@@ -367,32 +887,110 @@ struct FPropertyConfig_Float
     {
         IsArray = false;
         Values = TArray<double>();
-        Value = 0.0f;
-        Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+        Value = 0.0;
+
+        UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+        UnitRatio = GameplayInteropUnits::GetDefaultUnitForRatio();
+        UnitTime = GameplayInteropUnits::GetDefaultUnitForTime();
+        UnitDistanceAndLength = GameplayInteropUnits::GetDefaultUnitForDistanceAndLength();
+        UnitVelocityAndSpeed = GameplayInteropUnits::GetDefaultUnitForVelocityAndSpeed();
+        UnitAcceleration = GameplayInteropUnits::GetDefaultUnitForAcceleration();
+        UnitAngles = GameplayInteropUnits::GetDefaultUnitForAngles();
+        UnitAngularVelocity = GameplayInteropUnits::GetDefaultUnitForAngularVelocity();
+        UnitLuminousFlux = GameplayInteropUnits::GetDefaultUnitForLuminousFlux();
+        UnitLuminousIntensity = GameplayInteropUnits::GetDefaultUnitForLuminousIntensity();
+        UnitIlluminance = GameplayInteropUnits::GetDefaultUnitForIlluminance();
+        UnitLuminance = GameplayInteropUnits::GetDefaultUnitForLuminance();
+        UnitTemperature = GameplayInteropUnits::GetDefaultUnitForTemperature();
+        UnitMass = GameplayInteropUnits::GetDefaultUnitForMass();
+        UnitDensity = GameplayInteropUnits::GetDefaultUnitForDensity();
+        UnitPressure = GameplayInteropUnits::GetDefaultUnitForPressure();
+        UnitDigitalInformation = GameplayInteropUnits::GetDefaultUnitForDigitalInformation();
+        UnitFrequency = GameplayInteropUnits::GetDefaultUnitForFrequency();
+        UnitElectricalCurrent = GameplayInteropUnits::GetDefaultUnitForElectricalCurrent();
+        UnitElectricalVoltage = GameplayInteropUnits::GetDefaultUnitForElectricalVoltage();
+        UnitElectricalResistance = GameplayInteropUnits::GetDefaultUnitForElectricalResistance();
+        UnitElectricalPower = GameplayInteropUnits::GetDefaultUnitForElectricalPower();
+        UnitElectricalCharge = GameplayInteropUnits::GetDefaultUnitForElectricalCharge();
+        UnitElectricalEnergy = GameplayInteropUnits::GetDefaultUnitForElectricalEnergy();
+        UnitElectricalPowerConsumption = GameplayInteropUnits::GetDefaultUnitForElectricalPowerConsumption();
+
         ClampMinimum = false;
-        MinimumValue = -100.0f;
+        MinimumValue = -100.0;
         ClampMaximum = false;
-        MaximumValue = 100.0f;
+        MaximumValue = 100.0;
         Info = FPropertyConfigInfo();
     }
 
-    FPropertyConfig_Float(double value, TEnumAsByte<EGameplayInteropUnitsOfMeasurement> unit, bool clampMinimum, double minimumValue, bool clampMaximum, double maximumValue, FPropertyConfigInfo info)
+    FPropertyConfig_Float(double value, TEnumAsByte<EGameplayInteropUnitsOfMeasurement> unit, bool clampMinimum, double minimumValue, bool clampMaximum, double maximumValue, const FPropertyConfigInfo& info)
     {
         IsArray = false;
         Value = value;
-        Unit = unit;
+
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
         MaximumValue = maximumValue;
         Info = info;
     }
-	
+
     FPropertyConfig_Float(const TArray<double>& values, TEnumAsByte<EGameplayInteropUnitsOfMeasurement> unit, bool clampMinimum, double minimumValue, bool clampMaximum, double maximumValue, const FPropertyConfigInfo& info)
     {
         IsArray = true;
         Values = values;
-        Unit = unit;
+
+        UnitType = GameplayInteropUnits::GetUnitType(unit);
+		UnitRatio = GameplayInteropUnits::GetUnitForRatio(unit);
+		UnitTime = GameplayInteropUnits::GetUnitForTime(unit);
+		UnitDistanceAndLength = GameplayInteropUnits::GetUnitForDistanceAndLength(unit);
+		UnitVelocityAndSpeed = GameplayInteropUnits::GetUnitForVelocityAndSpeed(unit);
+		UnitAcceleration = GameplayInteropUnits::GetUnitForAcceleration(unit);
+		UnitAngles = GameplayInteropUnits::GetUnitForAngles(unit);
+		UnitAngularVelocity = GameplayInteropUnits::GetUnitForAngularVelocity(unit);
+		UnitLuminousFlux = GameplayInteropUnits::GetUnitForLuminousFlux(unit);
+		UnitLuminousIntensity = GameplayInteropUnits::GetUnitForLuminousIntensity(unit);
+		UnitIlluminance = GameplayInteropUnits::GetUnitForIlluminance(unit);
+		UnitLuminance = GameplayInteropUnits::GetUnitForLuminance(unit);
+		UnitTemperature = GameplayInteropUnits::GetUnitForTemperature(unit);
+		UnitMass = GameplayInteropUnits::GetUnitForMass(unit);
+		UnitDensity = GameplayInteropUnits::GetUnitForDensity(unit);
+		UnitPressure = GameplayInteropUnits::GetUnitForPressure(unit);
+		UnitDigitalInformation = GameplayInteropUnits::GetUnitForDigitalInformation(unit);
+		UnitFrequency = GameplayInteropUnits::GetUnitForFrequency(unit);
+		UnitElectricalCurrent = GameplayInteropUnits::GetUnitForElectricalCurrent(unit);
+		UnitElectricalVoltage = GameplayInteropUnits::GetUnitForElectricalVoltage(unit);
+		UnitElectricalResistance = GameplayInteropUnits::GetUnitForElectricalResistance(unit);
+		UnitElectricalPower = GameplayInteropUnits::GetUnitForElectricalPower(unit);
+		UnitElectricalCharge = GameplayInteropUnits::GetUnitForElectricalCharge(unit);
+		UnitElectricalEnergy = GameplayInteropUnits::GetUnitForElectricalEnergy(unit);
+		UnitElectricalPowerConsumption = GameplayInteropUnits::GetUnitForElectricalPowerConsumption(unit);
+
         ClampMinimum = clampMinimum;
         MinimumValue = minimumValue;
         ClampMaximum = clampMaximum;
@@ -1394,8 +1992,80 @@ struct FPropertyConfigEntry
     TArray<FString> EnumOptions = TArray<FString>();
 
     // Numeric Types
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement"))
-    TEnumAsByte<EGameplayInteropUnitsOfMeasurement> Unit = EGameplayInteropUnitsOfMeasurement::Unspecified;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement Type"))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> UnitType = EGameplayInteropUnitsOfMeasurementType::Unspecified;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Ratio", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Ratio> UnitRatio = EGameplayInteropUnitsOfMeasurement_Ratio::Percentage;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Time", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Time> UnitTime = EGameplayInteropUnitsOfMeasurement_Time::Seconds;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DistanceAndLength", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DistanceAndLength> UnitDistanceAndLength = EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Meters;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::VelocityAndSpeed", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed> UnitVelocityAndSpeed = EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed::MetersPerSecond;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Acceleration", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Acceleration> UnitAcceleration = EGameplayInteropUnitsOfMeasurement_Acceleration::MetersPerSecondSquared;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Angles", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Angles> UnitAngles = EGameplayInteropUnitsOfMeasurement_Angles::Degrees;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::AngularVelocity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_AngularVelocity> UnitAngularVelocity = EGameplayInteropUnitsOfMeasurement_AngularVelocity::DegreesPerSecond;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousFlux", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousFlux> UnitLuminousFlux = EGameplayInteropUnitsOfMeasurement_LuminousFlux::Lumens;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::LuminousIntensity", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_LuminousIntensity> UnitLuminousIntensity = EGameplayInteropUnitsOfMeasurement_LuminousIntensity::Candela;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Illuminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Illuminance> UnitIlluminance = EGameplayInteropUnitsOfMeasurement_Illuminance::Lux;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Luminance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Luminance> UnitLuminance = EGameplayInteropUnitsOfMeasurement_Luminance::CandelaPerMeterSquared;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Temperature", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Temperature> UnitTemperature = EGameplayInteropUnitsOfMeasurement_Temperature::Celsius;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Mass", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Mass> UnitMass = EGameplayInteropUnitsOfMeasurement_Mass::Kilograms;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Density", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Density> UnitDensity = EGameplayInteropUnitsOfMeasurement_Density::KilogramsPerCubicMeter;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Pressure", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Pressure> UnitPressure = EGameplayInteropUnitsOfMeasurement_Pressure::Pascals;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::DigitalInformation", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_DigitalInformation> UnitDigitalInformation = EGameplayInteropUnitsOfMeasurement_DigitalInformation::ByteUnit;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::Frequency", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_Frequency> UnitFrequency = EGameplayInteropUnitsOfMeasurement_Frequency::Hertz;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCurrent", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCurrent> UnitElectricalCurrent = EGameplayInteropUnitsOfMeasurement_ElectricalCurrent::Amperes;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalVoltage", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalVoltage> UnitElectricalVoltage = EGameplayInteropUnitsOfMeasurement_ElectricalVoltage::Volts;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalResistance", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalResistance> UnitElectricalResistance = EGameplayInteropUnitsOfMeasurement_ElectricalResistance::Ohms;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPower", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPower> UnitElectricalPower = EGameplayInteropUnitsOfMeasurement_ElectricalPower::Watts;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalCharge", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalCharge> UnitElectricalCharge = EGameplayInteropUnitsOfMeasurement_ElectricalCharge::Coloumb;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalEnergy", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalEnergy> UnitElectricalEnergy = EGameplayInteropUnitsOfMeasurement_ElectricalEnergy::Joules;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Unit of Measurement", EditCondition = "UnitType == EGameplayInteropUnitsOfMeasurementType::ElectricalPowerConsumption", EditConditionHides))
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption> UnitElectricalPowerConsumption = EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption::KilowattsPerHour;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Config", meta = (DisplayName = "Clamp Minimum"))
     bool bClampMin = false;

@@ -95,10 +95,108 @@ enum EGameplayInteropDataType
 	NiagaraSystemReference				UMETA(DisplayName = "Niagara System Reference"),
 };
 
+UENUM(BlueprintType, DisplayName = "Unit of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "A Unit of Measurement for numeric values (Metric & SI Units only!)"))
+enum EGameplayInteropUnitsOfMeasurement
+{
+	// Other
+	UnitUnspecified							UMETA(DisplayName = "Unspecified"),
+	UnitPercentage							UMETA(DisplayName = "Percentage (%)"),
+	// Time
+	UnitNanoseconds							UMETA(DisplayName = "Nanoseconds (ns)"),
+	UnitMicroseconds						UMETA(DisplayName = "Microseconds (µs)"),
+	UnitMilliseconds						UMETA(DisplayName = "Milliseconds (ms)"),
+	UnitSeconds								UMETA(DisplayName = "Seconds (s)"),
+	UnitMinutes								UMETA(DisplayName = "Minutes (min)"),
+	UnitHours								UMETA(DisplayName = "Hours (hr)"),
+	UnitDays								UMETA(DisplayName = "Days (d)"),
+	UnitMonths								UMETA(DisplayName = "Months (mo)"),
+	UnitYears								UMETA(DisplayName = "Years (yr)"),
+	// Distance & Length
+	UnitMicrometers							UMETA(DisplayName = "Micrometers (µm)"),
+	UnitMillimeters							UMETA(DisplayName = "Millimeters (mm)"),
+	UnitCentimeters							UMETA(DisplayName = "Centimeters (cm)"),
+	UnitMeters								UMETA(DisplayName = "Meters (m)"),
+	UnitKilometers							UMETA(DisplayName = "Kilometers (km)"),
+	// Velocity & Speed
+	UnitCentimetersPerSecond				UMETA(DisplayName = "Centimeters per Second (cm/s)"),
+	UnitMetersPerSecond						UMETA(DisplayName = "Meters per Second (m/s)"),
+	UnitKilometersPerSecond					UMETA(DisplayName = "Kilometers per Second (km/s)"),
+	UnitKilometersPerHour					UMETA(DisplayName = "Kilometers per Hour (km/h)"),
+	// Temperature
+	UnitCelsius								UMETA(DisplayName = "Celsius (C)"),
+	UnitKelvin								UMETA(DisplayName = "Kelvin (K)"),
+	// Luminous Flux
+	UnitLumens								UMETA(DisplayName = "Lumens (lm)"),
+	// Luminous Intensity
+	UnitCandela								UMETA(DisplayName = "Candela (cd)"),
+	// Illuminance
+	UnitLux									UMETA(DisplayName = "Lux (lx)"),
+	// Mass
+	UnitMicrograms							UMETA(DisplayName = "Micrograms (µg)"),
+	UnitMilligrams							UMETA(DisplayName = "Milligrams (mg)"),
+	UnitGrams								UMETA(DisplayName = "Grams (g)"),
+	UnitKilograms							UMETA(DisplayName = "Kilograms (kg)"),
+	UnitMetricTons							UMETA(DisplayName = "Metric Tons (t)"),
+	// Digital Information
+	UnitByteUnit							UMETA(DisplayName = "Byte (B)"),
+	UnitKilobyte							UMETA(DisplayName = "Kilobyte (kB)"),
+	UnitMegabyte							UMETA(DisplayName = "Megabyte (MB)"),
+	UnitGigabyte							UMETA(DisplayName = "Gigabyte (GB)"),
+	UnitTerabyte							UMETA(DisplayName = "Terabyte (TB)"),
+	// Frequency
+	UnitHertz								UMETA(DisplayName = "Hertz (Hz)"),
+	UnitKilohertz							UMETA(DisplayName = "Kilohertz (kHz)"),
+	UnitMegahertz							UMETA(DisplayName = "Megahertz (MHz)"),
+	UnitGigahertz							UMETA(DisplayName = "Gigahertz (GHz)"),
+	UnitRevolutionsPerMinute				UMETA(DisplayName = "Revolutions per Minute (rpm)"),
+	// Angles
+	UnitDegrees								UMETA(DisplayName = "Degrees (°, deg)"),
+	UnitRadians								UMETA(DisplayName = "Radians (rad)"),
+	// Angular Velocity
+	UnitDegreesPerSecond					UMETA(DisplayName = "Degrees per Second (deg/s)"),
+	UnitRadiansPerSecond					UMETA(DisplayName = "Radians per Second (rad/s)"),
+	// Pressure
+	UnitPascals								UMETA(DisplayName = "Pascals (Pa)"),
+	UnitKiloPascals							UMETA(DisplayName = "Kilo Pascals (KPa)"),
+	UnitMegaPascals							UMETA(DisplayName = "Mega Pascals (MPa)"),
+	UnitGigaPascals							UMETA(DisplayName = "Giga Pascals (GPa)"),
+	// Electrical Current
+	UnitMilliamperes						UMETA(DisplayName = "Milliamperes (mA)"),
+	UnitAmperes								UMETA(DisplayName = "Amperes (A)"),
+	// Electrical Voltage
+	UnitMillivolts							UMETA(DisplayName = "Millivolts (mV)"),
+	UnitVolts								UMETA(DisplayName = "Volts (V)"),
+	// Electrical Resistance
+	UnitOhms								UMETA(DisplayName = "Ohms (Ohm)"),
+	UnitKiloohms							UMETA(DisplayName = "Kiloohms (kOhm)"),
+	// Electrical Power
+	UnitWatts								UMETA(DisplayName = "Watts (W)"),
+	UnitKilowatts							UMETA(DisplayName = "Kilowatts (kW)"),
+	UnitMegawatts							UMETA(DisplayName = "Megawatts (MW)"),
+	UnitGigawatts							UMETA(DisplayName = "Gigawatts (GW)"),
+	// Electrical Charge
+	UnitColoumb								UMETA(DisplayName = "Coloumbs (C)"),
+	// Electrical Energy
+	UnitJoules								UMETA(DisplayName = "Joules (J)"),
+	// Electrical Power Consumption
+	UnitKilowattsPerHour					UMETA(DisplayName = "Kilowatt-hour (kWh)"),
+	// Density
+	UnitGramsPerCubicCentimeter				UMETA(DisplayName = "Grams per Cubic Centimeter (g/cm³)"),
+	UnitGramsPerCubicMeter					UMETA(DisplayName = "Grams per Cubic Meter (g/m³)"),
+	UnitKilogramsPerCubicCentimeter			UMETA(DisplayName = "Kilograms per Cubic Centimeter (kg/cm³)"),
+	UnitKilogramsPerCubicMeter				UMETA(DisplayName = "Kilograms per Cubic Meter (kg/m³)"),
+	// Acceleration
+	UnitCentimetersPerSecondSquared			UMETA(DisplayName = "Centimeters per Second Squared (cm/s²)"),
+	UnitMetersPerSecondSquared				UMETA(DisplayName = "Meters per Second Squared (m/s²)"),
+	// Luminance
+	UnitCandelaPerMeterSquared				UMETA(DisplayName = "Candela per Meter Squared (cd/m²)"),
+};
+
 UENUM(BlueprintType, DisplayName = "Unit Category", Category = "GameplayInterop|Units", meta = (Tooltip = "The category of a Measurement Unit"))
 enum EGameplayInteropUnitsOfMeasurementType
 {
-	Other							UMETA(DisplayName = "Other"),
+	Unspecified						UMETA(DisplayName = "Unspecified"),
+	Ratio							UMETA(DisplayName = "Ratio"),
 	Time							UMETA(DisplayName = "Time"),
 	DistanceAndLength				UMETA(DisplayName = "Distance & Length"),
 	VelocityAndSpeed				UMETA(DisplayName = "Velocity & Speed"),
@@ -124,13 +222,19 @@ enum EGameplayInteropUnitsOfMeasurementType
 	ElectricalPowerConsumption		UMETA(DisplayName = "Electrical Power Consumption"),
 };
 
-UENUM(BlueprintType, DisplayName = "Unit of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "A Unit of Measurement for numeric values (Metric & SI Units only!)"))
-enum EGameplayInteropUnitsOfMeasurement
+#pragma region Units of Measurement
+
+// Ratio
+UENUM(BlueprintType, DisplayName = "Ratio Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Dimensionless ratios and proportional values."))
+enum EGameplayInteropUnitsOfMeasurement_Ratio
 {
-	// Other
-	Unspecified							UMETA(DisplayName = "Unspecified"),
 	Percentage							UMETA(DisplayName = "Percentage (%)"),
-	// Time
+};
+
+// Time
+UENUM(BlueprintType, DisplayName = "Time Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of time."))
+enum EGameplayInteropUnitsOfMeasurement_Time
+{
 	Nanoseconds							UMETA(DisplayName = "Nanoseconds (ns)"),
 	Microseconds						UMETA(DisplayName = "Microseconds (µs)"),
 	Milliseconds						UMETA(DisplayName = "Milliseconds (ms)"),
@@ -140,86 +244,198 @@ enum EGameplayInteropUnitsOfMeasurement
 	Days								UMETA(DisplayName = "Days (d)"),
 	Months								UMETA(DisplayName = "Months (mo)"),
 	Years								UMETA(DisplayName = "Years (yr)"),
-	// Distance & Length
+};
+
+// Distance & Length
+UENUM(BlueprintType, DisplayName = "Distance & Length Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of distance and length."))
+enum EGameplayInteropUnitsOfMeasurement_DistanceAndLength
+{
 	Micrometers							UMETA(DisplayName = "Micrometers (µm)"),
 	Millimeters							UMETA(DisplayName = "Millimeters (mm)"),
 	Centimeters							UMETA(DisplayName = "Centimeters (cm)"),
 	Meters								UMETA(DisplayName = "Meters (m)"),
 	Kilometers							UMETA(DisplayName = "Kilometers (km)"),
-	// Velocity & Speed
+};
+
+// Velocity & Speed
+UENUM(BlueprintType, DisplayName = "Velocity & Speed Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of velocity and speed."))
+enum EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed
+{
 	CentimetersPerSecond				UMETA(DisplayName = "Centimeters per Second (cm/s)"),
 	MetersPerSecond						UMETA(DisplayName = "Meters per Second (m/s)"),
 	KilometersPerSecond					UMETA(DisplayName = "Kilometers per Second (km/s)"),
 	KilometersPerHour					UMETA(DisplayName = "Kilometers per Hour (km/h)"),
-	// Temperature
+};
+
+// Temperature
+UENUM(BlueprintType, DisplayName = "Temperature Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of temperature."))
+enum EGameplayInteropUnitsOfMeasurement_Temperature
+{
 	Celsius								UMETA(DisplayName = "Celsius (C)"),
 	Kelvin								UMETA(DisplayName = "Kelvin (K)"),
-	// Luminous Flux
+};
+
+// Luminous Flux
+UENUM(BlueprintType, DisplayName = "Luminous Flux Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of luminous flux."))
+enum EGameplayInteropUnitsOfMeasurement_LuminousFlux
+{
 	Lumens								UMETA(DisplayName = "Lumens (lm)"),
-	// Luminous Intensity
+};
+
+// Luminous Intensity
+UENUM(BlueprintType, DisplayName = "Luminous Intensity Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of luminous intensity."))
+enum EGameplayInteropUnitsOfMeasurement_LuminousIntensity
+{
 	Candela								UMETA(DisplayName = "Candela (cd)"),
-	// Illuminance
+};
+
+// Illuminance
+UENUM(BlueprintType, DisplayName = "Illuminance Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of illuminance."))
+enum EGameplayInteropUnitsOfMeasurement_Illuminance
+{
 	Lux									UMETA(DisplayName = "Lux (lx)"),
-	// Mass
+};
+
+// Mass
+UENUM(BlueprintType, DisplayName = "Mass Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of mass."))
+enum EGameplayInteropUnitsOfMeasurement_Mass
+{
 	Micrograms							UMETA(DisplayName = "Micrograms (µg)"),
 	Milligrams							UMETA(DisplayName = "Milligrams (mg)"),
 	Grams								UMETA(DisplayName = "Grams (g)"),
 	Kilograms							UMETA(DisplayName = "Kilograms (kg)"),
 	MetricTons							UMETA(DisplayName = "Metric Tons (t)"),
-	// Digital Information
+};
+
+// Digital Information
+UENUM(BlueprintType, DisplayName = "Digital Information Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of digital information."))
+enum EGameplayInteropUnitsOfMeasurement_DigitalInformation
+{
 	ByteUnit							UMETA(DisplayName = "Byte (B)"),
 	Kilobyte							UMETA(DisplayName = "Kilobyte (kB)"),
 	Megabyte							UMETA(DisplayName = "Megabyte (MB)"),
 	Gigabyte							UMETA(DisplayName = "Gigabyte (GB)"),
 	Terabyte							UMETA(DisplayName = "Terabyte (TB)"),
-	// Frequency
+};
+
+// Frequency
+UENUM(BlueprintType, DisplayName = "Frequency Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of frequency."))
+enum EGameplayInteropUnitsOfMeasurement_Frequency
+{
 	Hertz								UMETA(DisplayName = "Hertz (Hz)"),
 	Kilohertz							UMETA(DisplayName = "Kilohertz (kHz)"),
 	Megahertz							UMETA(DisplayName = "Megahertz (MHz)"),
 	Gigahertz							UMETA(DisplayName = "Gigahertz (GHz)"),
 	RevolutionsPerMinute				UMETA(DisplayName = "Revolutions per Minute (rpm)"),
-	// Angles
+};
+
+// Angles
+UENUM(BlueprintType, DisplayName = "Angle Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of angle."))
+enum EGameplayInteropUnitsOfMeasurement_Angles
+{
 	Degrees								UMETA(DisplayName = "Degrees (°, deg)"),
 	Radians								UMETA(DisplayName = "Radians (rad)"),
-	// Angular Velocity
+};
+
+// Angular Velocity
+UENUM(BlueprintType, DisplayName = "Angular Velocity Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of angular velocity."))
+enum EGameplayInteropUnitsOfMeasurement_AngularVelocity
+{
 	DegreesPerSecond					UMETA(DisplayName = "Degrees per Second (deg/s)"),
 	RadiansPerSecond					UMETA(DisplayName = "Radians per Second (rad/s)"),
-	// Pressure
+};
+
+// Pressure
+UENUM(BlueprintType, DisplayName = "Pressure Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of pressure."))
+enum EGameplayInteropUnitsOfMeasurement_Pressure
+{
 	Pascals								UMETA(DisplayName = "Pascals (Pa)"),
 	KiloPascals							UMETA(DisplayName = "Kilo Pascals (KPa)"),
 	MegaPascals							UMETA(DisplayName = "Mega Pascals (MPa)"),
 	GigaPascals							UMETA(DisplayName = "Giga Pascals (GPa)"),
-	// Electrical Current
+};
+
+// Electrical Current
+UENUM(BlueprintType, DisplayName = "Electrical Current Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical current."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalCurrent
+{
 	Milliamperes						UMETA(DisplayName = "Milliamperes (mA)"),
 	Amperes								UMETA(DisplayName = "Amperes (A)"),
-	// Electrical Voltage
+};
+
+// Electrical Voltage
+UENUM(BlueprintType, DisplayName = "Electrical Voltage Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical voltage."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalVoltage
+{
 	Millivolts							UMETA(DisplayName = "Millivolts (mV)"),
 	Volts								UMETA(DisplayName = "Volts (V)"),
-	// Electrical Resistance
+};
+
+// Electrical Resistance
+UENUM(BlueprintType, DisplayName = "Electrical Resistance Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical resistance."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalResistance
+{
 	Ohms								UMETA(DisplayName = "Ohms (Ohm)"),
 	Kiloohms							UMETA(DisplayName = "Kiloohms (kOhm)"),
-	// Electrical Power
+};
+
+// Electrical Power
+UENUM(BlueprintType, DisplayName = "Electrical Power Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical power."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalPower
+{
 	Watts								UMETA(DisplayName = "Watts (W)"),
 	Kilowatts							UMETA(DisplayName = "Kilowatts (kW)"),
 	Megawatts							UMETA(DisplayName = "Megawatts (MW)"),
 	Gigawatts							UMETA(DisplayName = "Gigawatts (GW)"),
-	// Electrical Charge
+};
+
+// Electrical Charge
+UENUM(BlueprintType, DisplayName = "Electrical Charge Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical charge."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalCharge
+{
 	Coloumb								UMETA(DisplayName = "Coloumbs (C)"),
-	// Electrical Energy
+};
+
+// Electrical Energy
+UENUM(BlueprintType, DisplayName = "Electrical Energy Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical energy."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalEnergy
+{
 	Joules								UMETA(DisplayName = "Joules (J)"),
-	// Electrical Power Consumption
+};
+
+// Electrical Power Consumption
+UENUM(BlueprintType, DisplayName = "Electrical Power Consumption Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of electrical energy consumption."))
+enum EGameplayInteropUnitsOfMeasurement_ElectricalPowerConsumption
+{
 	KilowattsPerHour					UMETA(DisplayName = "Kilowatt-hour (kWh)"),
-	// Density
+};
+
+// Density
+UENUM(BlueprintType, DisplayName = "Density Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of density."))
+enum EGameplayInteropUnitsOfMeasurement_Density
+{
 	GramsPerCubicCentimeter				UMETA(DisplayName = "Grams per Cubic Centimeter (g/cm³)"),
 	GramsPerCubicMeter					UMETA(DisplayName = "Grams per Cubic Meter (g/m³)"),
 	KilogramsPerCubicCentimeter			UMETA(DisplayName = "Kilograms per Cubic Centimeter (kg/cm³)"),
 	KilogramsPerCubicMeter				UMETA(DisplayName = "Kilograms per Cubic Meter (kg/m³)"),
-	// Acceleration
+};
+
+// Acceleration
+UENUM(BlueprintType, DisplayName = "Acceleration Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of acceleration."))
+enum EGameplayInteropUnitsOfMeasurement_Acceleration
+{
 	CentimetersPerSecondSquared			UMETA(DisplayName = "Centimeters per Second Squared (cm/s²)"),
 	MetersPerSecondSquared				UMETA(DisplayName = "Meters per Second Squared (m/s²)"),
-	// Luminance
+};
+
+// Luminance
+UENUM(BlueprintType, DisplayName = "Luminance Units of Measurement", Category = "GameplayInterop|Units", meta = (Tooltip = "Units of luminance."))
+enum EGameplayInteropUnitsOfMeasurement_Luminance
+{
 	CandelaPerMeterSquared				UMETA(DisplayName = "Candela per Meter Squared (cd/m²)"),
 };
+
+#pragma endregion
 
 UENUM(BlueprintType, DisplayName = "Boolean Type", Category = "GameplayInterop|Units", meta = (Tooltip = "The Type of Boolean (Displayed Texts, Meaning)"))
 enum EGameplayInteropBooleanType

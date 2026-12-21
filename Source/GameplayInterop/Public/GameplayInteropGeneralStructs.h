@@ -23,7 +23,7 @@ struct FUnitOfMeasurementInfo
     GENERATED_BODY()
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Units")
-    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> Category = EGameplayInteropUnitsOfMeasurementType::Other;
+    TEnumAsByte<EGameplayInteropUnitsOfMeasurementType> Category = EGameplayInteropUnitsOfMeasurementType::Unspecified;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GameplayInterop|Units")
     FString DisplayName = "";
@@ -36,7 +36,7 @@ struct FUnitOfMeasurementInfo
 
     FUnitOfMeasurementInfo()
     {
-        Category = EGameplayInteropUnitsOfMeasurementType::Other;
+        Category = EGameplayInteropUnitsOfMeasurementType::Unspecified;
         DisplayName = "";
         Abbreviation = "";
         Symbol = "";
