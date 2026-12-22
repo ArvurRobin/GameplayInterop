@@ -12,6 +12,7 @@
 //=============================================================================
 
 #include "GameplayInteropSystem/GameplayInteropComponent.h"
+#include "GameplayInteropSystem/GameplayInteropQueryInterface.h"
 
 UGameplayInteropComponent::UGameplayInteropComponent()
 {
@@ -30,4 +31,44 @@ void UGameplayInteropComponent::SendAction_Implementation(AActor* ActionSource, 
 void UGameplayInteropComponent::SendCommonAction_Implementation(AActor* ActionSource, EGameplayInteropCommonActions CommonAction, const FPropertiesCollection& Payload)
 {
 	OnCommonActionReceived.Broadcast(CommonAction, Payload, ActionSource);
+}
+
+void UGameplayInteropComponent::SendQuery(AActor* QuerySource, FName QueryName, const FPropertiesCollection& Payload, bool& QuerySuccess, FPropertiesCollection& QueryResult)
+{
+	QuerySuccess = false;
+	QueryResult = FPropertiesCollection();
+
+	if (!QuerySource || QueryName.IsNone())
+	{
+		return;
+	}
+
+	AActor* Owner = GetOwner();
+
+	if (!Owner || !Owner->Implements<UGameplayInteropQueryInterface>())
+	{
+		return;
+	}
+
+	IGameplayInteropQueryInterface::Execute_HandleQuery(Owner, QueryName, Payload, QuerySource, QuerySuccess, QueryResult);
+}
+
+void UGameplayInteropComponent::SendCommonQuery(AActor* QuerySource, EGameplayInteropCommonQueries CommonQuery, const FPropertiesCollection& Payload, bool& QuerySuccess, FPropertiesCollection& QueryResult)
+{
+	QuerySuccess = false;
+	QueryResult = FPropertiesCollection();
+
+	if (!QuerySource || CommonQuery == EGameplayInteropCommonQueries::MAX)
+	{
+		return;
+	}
+
+	AActor* Owner = GetOwner();
+
+	if (!Owner || !Owner->Implements<UGameplayInteropQueryInterface>())
+	{
+		return;
+	}
+
+	IGameplayInteropQueryInterface::Execute_HandleCommonQuery(Owner, CommonQuery, Payload, QuerySource, QuerySuccess, QueryResult);
 }

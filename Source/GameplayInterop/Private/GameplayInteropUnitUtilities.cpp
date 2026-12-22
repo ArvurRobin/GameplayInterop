@@ -26,7 +26,7 @@ namespace GameplayInteropUnits
 
 	EGameplayInteropUnitsOfMeasurement_DistanceAndLength GetDefaultUnitForDistanceAndLength()
 	{
-		return EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Meters;
+		return EGameplayInteropUnitsOfMeasurement_DistanceAndLength::Centimeters;
 	}
 
 	EGameplayInteropUnitsOfMeasurement_VelocityAndSpeed GetDefaultUnitForVelocityAndSpeed()

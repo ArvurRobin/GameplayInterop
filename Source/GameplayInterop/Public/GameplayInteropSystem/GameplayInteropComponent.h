@@ -57,4 +57,11 @@ public:
 
 	UFUNCTION(Server, Unreliable, Category = "GameplayInterop|Actions")
 	void SendCommonAction(AActor* ActionSource, EGameplayInteropCommonActions CommonAction, const FPropertiesCollection& Payload);
+
+public:
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Queries")
+	void SendQuery(AActor* QuerySource, FName QueryName, const FPropertiesCollection& Payload, bool& QuerySuccess, FPropertiesCollection& QueryResult);
+
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Queries")
+	void SendCommonQuery(AActor* QuerySource, EGameplayInteropCommonQueries CommonQuery, const FPropertiesCollection& Payload, bool& QuerySuccess, FPropertiesCollection& QueryResult);
 };
