@@ -434,4 +434,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "GameplayInterop|Actions|Payload")
 	static void GetPayloadNiagaraSystemReferenceArray(const FPropertiesCollection& Payload, FName Name, UPARAM(DisplayName = "Found") bool& Found, UPARAM(DisplayName = "Values") TArray<UNiagaraSystem*>& Values);
 	#pragma endregion
+
+	#pragma region Send Query
+
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Queries|Send")
+	static bool SendQuery(AActor* Target, AActor* QuerySource, FName QueryName, const FPropertiesCollection& Payload, FPropertiesCollection& QueryResult, FString& Message);
+
+	UFUNCTION(BlueprintCallable, Category = "GameplayInterop|Queries|Send")
+	static bool SendCommonQuery(AActor* Target, AActor* QuerySource, EGameplayInteropCommonQueries CommonQuery, const FPropertiesCollection& Payload, FPropertiesCollection& QueryResult, FString& Message);
+
+	#pragma endregion
 };

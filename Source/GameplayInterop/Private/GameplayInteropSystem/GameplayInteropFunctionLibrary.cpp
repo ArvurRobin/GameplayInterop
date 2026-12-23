@@ -3165,3 +3165,75 @@ void UGameplayInteropFunctionLibrary::GetPayloadNiagaraSystemReferenceArray(cons
 }
 
 #pragma endregion
+
+bool UGameplayInteropFunctionLibrary::SendQuery(AActor* Target, AActor* QuerySource, FName QueryName, const FPropertiesCollection& Payload, FPropertiesCollection& QueryResult, FString& Message)
+{
+	QueryResult = FPropertiesCollection();
+
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target");
+		return false;
+	}
+
+	if (!IsValid(QuerySource))
+	{
+		Message = TEXT("Invalid QuerySource");
+		return false;
+	}
+
+	if (QueryName.IsNone())
+	{
+		Message = TEXT("Invalid Name");
+		return false;
+	}
+
+	UGameplayInteropComponent* GameplayInteropComponent = UGameplayInteropFunctionLibrary::GetGameplayInteropComponent(Target);
+
+	if (!IsValid(GameplayInteropComponent))
+	{
+		Message = TEXT("No GameplayInteropComponent present on Target Actor!");
+		return false;
+	}
+
+	bool QuerySuccess = false;
+	GameplayInteropComponent->SendQuery(QuerySource, QueryName, Payload, QuerySuccess, QueryResult);
+	Message = TEXT("Query sent!");
+	return QuerySuccess;
+}
+
+bool UGameplayInteropFunctionLibrary::SendCommonQuery(AActor* Target, AActor* QuerySource, EGameplayInteropCommonQueries CommonQuery, const FPropertiesCollection& Payload, FPropertiesCollection& QueryResult, FString& Message)
+{
+	QueryResult = FPropertiesCollection();
+
+	if (!IsValid(Target))
+	{
+		Message = TEXT("Invalid Target");
+		return false;
+	}
+
+	if (!IsValid(QuerySource))
+	{
+		Message = TEXT("Invalid QuerySource");
+		return false;
+	}
+
+	if (CommonQuery >= EGameplayInteropCommonQueries::MAX)
+	{
+		Message = TEXT("Invalid CommonQuery");
+		return false;
+	}
+
+	UGameplayInteropComponent* GameplayInteropComponent = UGameplayInteropFunctionLibrary::GetGameplayInteropComponent(Target);
+
+	if (!IsValid(GameplayInteropComponent))
+	{
+		Message = TEXT("No GameplayInteropComponent present on Target Actor!");
+		return false;
+	}
+
+	bool QuerySuccess = false;
+	GameplayInteropComponent->SendCommonQuery(QuerySource, CommonQuery, Payload, QuerySuccess, QueryResult);
+	Message = TEXT("Query sent!");
+	return QuerySuccess;
+}

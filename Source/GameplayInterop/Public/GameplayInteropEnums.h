@@ -526,3 +526,73 @@ enum class EGameplayInteropCommonQueries : uint8
 	// Used as hidden last entry of Enum for iteration purpose
 	MAX UMETA(Hidden)
 };
+
+UENUM(BlueprintType, DisplayName = "Common Events", Category = "GameplayInterop|Common", meta = (ToolTip = "Frequently used Events Actors broadcast so other Actors can react to them."))
+enum class EGameplayInteropCommonEvents : uint8
+{
+	PrimaryInteractionStarted		UMETA(DisplayName = "Primary Interaction Started", ToolTip = "e.g. Actor was interacted with, Gun started shooting.\n\nPayload:\nNone"),
+	PrimaryInteractionStopped		UMETA(DisplayName = "Primary Interaction Stopped", ToolTip = "e.g. Interaction with Actor was cancelled, Gun stopped shooting.\n\nPayload:\nNone"),
+	SecondaryInteractionStarted		UMETA(DisplayName = "Secondary Interaction Started", ToolTip = "e.g. Second type of Interaction with Actor started, Aiming Ironsight started.\n\nPayload:\nNone"),
+	SecondaryInteractionStopped		UMETA(DisplayName = "Secondary Interaction Stopped", ToolTip = "e.g. Second type of Interaction with Actor stopped, Aiming Ironsight stopped.\n\nPayload:\nNone"),
+	SpecialInteractionStarted		UMETA(DisplayName = "Special Interaction Started", ToolTip = "e.g. Weapon/Tool/Actor extra Interaction started.\n\nPayload:\nNone"),
+	SpecialInteractionStopped		UMETA(DisplayName = "Special Interaction Stopped", ToolTip = "e.g. Weapon/Tool/Actor extra Interaction stopped.\n\nPayload:\nNone"),
+	ReloadStarted					UMETA(DisplayName = "Reload Started", ToolTip = "e.g. Weapon/Actor started Reloading.\n\nPayload:\nNone"),
+	ReloadCancelled					UMETA(DisplayName = "Reload Cancelled", ToolTip = "e.g. Reloading Weapon/Actor was cancelled.\n\nPayload:\nNone"),
+	ChargeStarted					UMETA(DisplayName = "Charge Started", ToolTip = "e.g. Weapon/Actor started Charging.\n\nPayload:\nNone"),
+	ChargeStopped					UMETA(DisplayName = "Charge Stopped", ToolTip = "e.g. Weapon/Actor stopped Charging.\n\nPayload:\nNone"),
+
+	PickedUp						UMETA(DisplayName = "Picked Up", ToolTip = "e.g. Actor in World was picked up (likely went to some kind of Inventory).\n\nPayload:\nNone"),
+	Grabbed							UMETA(DisplayName = "Grabbed", ToolTip = "e.g. Actor in World was grabbed via some kind of physics constraint.\n\nPayload:\nNone"),
+	Released						UMETA(DisplayName = "Released", ToolTip = "e.g. Grabbed Actor was let go, ending a physics constraint.\n\nPayload:\nNone"),
+	Attached						UMETA(DisplayName = "Attached", ToolTip = "e.g. Actor was attached to Player (similar to Grab, but not physically).\n\nPayload:\nNone"),
+	Detached						UMETA(DisplayName = "Detached", ToolTip = "e.g. Actor was detached from Player (similar to Let Go, but not physically).\n\nPayload:\nNone"),
+	Consumed						UMETA(DisplayName = "Consumed", ToolTip = "e.g. Actor was consumed (like a Health Potion, Ammo, etc.).\n\nPayload:\nNone"),
+	Equipped						UMETA(DisplayName = "Equipped", ToolTip = "e.g. Actor was equipped to Character (like wielding a Weapon or putting on Armor).\n\nPayload:\nNone"),
+	Unequipped						UMETA(DisplayName = "Unequipped", ToolTip = "e.g. Actor was unequipped from Character or stored (likely went to some kind of Inventory or holstering a Weapon).\n\nPayload:\nNone"),
+
+	MovedUp							UMETA(DisplayName = "Moved Up", ToolTip = "e.g. Character / Actor moved Up.\n\nPayload:\nNone"),
+	MovedDown						UMETA(DisplayName = "Moved Down", ToolTip = "e.g. Character / Actor moved Down.\n\nPayload:\nNone"),
+	MovedLeft						UMETA(DisplayName = "Moved Left", ToolTip = "e.g. Character / Actor moved Left.\n\nPayload:\nNone"),
+	MovedRight						UMETA(DisplayName = "Moved Right", ToolTip = "e.g. Character / Actor moved Right.\n\nPayload:\nNone"),
+	RotatedClockwise				UMETA(DisplayName = "Rotated Clockwise", ToolTip = "e.g. Character / Actor rotated Clockwise.\n\nPayload:\nNone"),
+	RotatedCounterclockwise			UMETA(DisplayName = "Rotated Counterclockwise", ToolTip = "e.g. Character / Actor rotated Counterclockwise.\n\nPayload:\nNone"),
+	Mounted							UMETA(DisplayName = "Mounted", ToolTip = "e.g. Character started controlling a Vehicle / Mount.\n\nPayload:\nNone"),
+	Dismounted						UMETA(DisplayName = "Dismounted", ToolTip = "e.g. Character stopped controlling a Vehicle / Mount.\n\nPayload:\nNone"),
+	Entered							UMETA(DisplayName = "Entered", ToolTip = "e.g. Actor entered a Building / Structure.\n\nPayload:\nNone"),
+	Exited							UMETA(DisplayName = "Exited", ToolTip = "e.g. Actor left a Building / Structure.\n\nPayload:\nNone"),
+	FollowStopped					UMETA(DisplayName = "Follow Stopped", ToolTip = "e.g. Target stopped following an Actor.\n\nPayload:\nNone"),
+
+	Enabled							UMETA(DisplayName = "Enabled", ToolTip = "e.g. Actor was turned on (device turned on).\n\nPayload:\nNone"),
+	Disabled						UMETA(DisplayName = "Disabled", ToolTip = "e.g. Actor was turned off (device turned off).\n\nPayload:\nNone"),
+	Toggled							UMETA(DisplayName = "Toggled", ToolTip = "e.g. Enabled Actor was turned off OR disabled Actor was turned on.\n\nPayload:\nNone"),
+	Activated						UMETA(DisplayName = "Activated", ToolTip = "e.g. Actor was activated.\n\nPayload:\nNone"),
+	Deactivated						UMETA(DisplayName = "Deactivated", ToolTip = "e.g. Actor was deactivated.\n\nPayload:\nNone"),
+	ToggledActive					UMETA(DisplayName = "Toggled Active", ToolTip = "e.g. Active Actor was deactivated OR inactive Actor was activated.\n\nPayload:\nNone"),
+	Started							UMETA(DisplayName = "Started", ToolTip = "e.g. Actor received a generic Start Command and started.\n\nPayload:\nNone"),
+	Stopped							UMETA(DisplayName = "Stopped", ToolTip = "e.g. Actor stopped after a generic Stop Command.\n\nPayload:\nNone"),
+	Paused							UMETA(DisplayName = "Paused", ToolTip = "e.g. Actor was paused after a generic Pause Command.\n\nPayload:\nNone"),
+	Resumed							UMETA(DisplayName = "Resumed", ToolTip = "e.g. Actor was resumed after a generic Resume Command.\n\nPayload:\nNone"),
+	Reset							UMETA(DisplayName = "Reset", ToolTip = "e.g. Actor was reset to some kind of original/previous state.\n\nPayload:\nNone"),
+	Destroyed						UMETA(DisplayName = "Destroyed", ToolTip = "e.g. Actor destroyed itself (like despawning).\n\nPayload:\nNone"),
+	Died							UMETA(DisplayName = "Died", ToolTip = "e.g. Actor was killed (like taking massive Damage).\n\nPayload:\nNone"),
+	Revived							UMETA(DisplayName = "Revived", ToolTip = "e.g. Actor started living again after being killed (like receiving powerful revive magic).\n\nPayload:\nNone"),
+	Opened							UMETA(DisplayName = "Opened", ToolTip = "e.g. Actor (Door, Chest, etc.) was opened.\n\nPayload:\nNone"),
+	Closed							UMETA(DisplayName = "Closed", ToolTip = "e.g. Actor (Door, Chest, etc.) was closed.\n\nPayload:\nNone"),
+	Locked							UMETA(DisplayName = "Locked", ToolTip = "e.g. Actor (Door, Chest, etc.) was locked.\n\nPayload:\nNone"),
+	Unlocked						UMETA(DisplayName = "Unlocked", ToolTip = "e.g. Actor (Door, Chest, etc.) was unlocked.\n\nPayload:\nNone"),
+
+	Damaged							UMETA(DisplayName = "Damaged", ToolTip = "e.g. NPC/Player/Object took Damage.\n\nPayload:\nAmount (Float)"),
+	Healed							UMETA(DisplayName = "Healed", ToolTip = "e.g. NPC/Player/Object was healed (negative damage).\n\nPayload:\nAmount (Float)"),
+	Repaired						UMETA(DisplayName = "Repaired", ToolTip = "e.g. Durability of an Object was repaired.\n\nPayload:\nAmount (Float)"),
+	HoldingStyleSet					UMETA(DisplayName = "Holding Style Set", ToolTip = "e.g. How an Actor is holding something changed (likely how a Character is holding an Item/Weapon/Actor).\n\nPayload:\nHolding Style (String)"),
+	TargetLocationSet				UMETA(DisplayName = "Target Location Set", ToolTip = "e.g. Aimed-at target Point changed.\n\nPayload:\nLocation (Vector)"),
+	OriginLocationSet				UMETA(DisplayName = "Origin Location Set", ToolTip = "e.g. Where something starts changed.\n\nPayload:\nLocation (Vector)"),
+	DroppedAt						UMETA(DisplayName = "Dropped At", ToolTip = "e.g. Actor was dropped at a specific Location/Rotation in the World.\n\nPayload:\nLocation (Vector)\nRotation (Rotator)"),
+
+	PickedUpBy						UMETA(DisplayName = "Picked Up By", ToolTip = "e.g. This Actor was picked up by the referenced Actor.\n\nPayload:\nActor (Actor Object Reference)"),
+	TransferredTo					UMETA(DisplayName = "Transferred To", ToolTip = "e.g. This Actor was transferred to target Actor (likely a Container).\n\nPayload:\nActor (Actor Object Reference)"),
+	FollowStarted					UMETA(DisplayName = "Follow Started", ToolTip = "e.g. Target started following an Actor.\n\nPayload:\nActor (Actor Object Reference)"),
+
+	// Used as hidden last entry of Enum for iteration purpose
+	MAX UMETA(Hidden)
+};
